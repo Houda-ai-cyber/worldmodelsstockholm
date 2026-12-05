@@ -31,8 +31,8 @@ def nav(active):
 
 
 FOOTER = f'''<footer><div class="wrap">
-  <span>World Models Stockholm</span>
-  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="{LUMA_CAL}">Luma calendar</a><a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></nav>
+  <div class="foot__brand"><a class="foot__logo" href="/"><img src="/assets/mark-112.webp" alt="" width="32" height="32"><span>World Models Stockholm</span></a> <span>Contact us: <a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></span></div>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="{LUMA_CAL}">Get event invites</a></nav>
 </div></footer>'''
 
 
@@ -59,7 +59,7 @@ def page(path, *, title, description, active, body, schema=None, og_image="/asse
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <script type="application/ld+json">{ld}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ce3e439c-a4ae-4220-9852-ba8d9eac5bfd" data-domains="worldmodelsstockholm.se"></script>
 <script>document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.href;if(h.indexOf("luma.com/")>-1)umami.track(h.indexOf("worldmodels-stockholm")>-1?"Luma calendar click":"Luma event click");else if(h.indexOf("mailto:")===0)umami.track("Email click")}});</script>
@@ -167,7 +167,7 @@ def event_pages():
   {crumbs(("/", "Home"), ("/events/", "Events"), (None, f"#{e['num']}"))}
   <h1>World Models: Path to AGI?</h1>
   <p class="lead">{e['summary']}</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_EVENT}">Request to join on Luma</a><a class="btn btn--ghost" href="#read">What to read first</a></div>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_EVENT}" data-luma-action="checkout" data-luma-event-id="evt-QTC2oBguFRRAlrZ" data-luma-utm-source="website">Request to join on Luma</a><script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script><a class="btn btn--ghost" href="#read">What to read first</a></div>
 </div></header>
 
 <section class="band"><div class="wrap">

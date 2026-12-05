@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script>document.documentElement.classList.add("js");setTimeout(function(){var r=document.documentElement;if(!r.classList.contains("gl-ready"))r.classList.add("no-webgl")},6000)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -42,8 +42,8 @@ html[data-tone="world"] .stage::before,html[data-tone="chart"] .stage::before{op
 
 /* nav: light by default, night-coloured over the galaxy */
 html[data-tone="galaxy"] .nav,html[data-tone="world"] .nav{color:#eef1fb;background:transparent;border-color:transparent;--ink:#eef1fb;--ink-2:#c3c9e4;--paper:#0e1230}
-html[data-tone="galaxy"] .nav__cta,html[data-tone="world"] .nav__cta{background:#eef1fb;color:#0e1230}
-html[data-tone="galaxy"] .nav__cta:hover,html[data-tone="world"] .nav__cta:hover{background:var(--signal);color:#fff}
+
+
 .nav{transition:background .4s,border-color .4s}
 
 /* 1. night: the galaxy, centred, as before */
@@ -116,7 +116,7 @@ html[data-tone="galaxy"] .nav__cta:hover,html[data-tone="world"] .nav__cta:hover
 .idx p{color:var(--ink-2);font-size:16px}
 .idx .fact{text-align:right}
 .idx a:hover h3{color:var(--signal)}
-footer{position:relative;z-index:1;background:var(--water);margin-top:0}
+footer{position:relative;z-index:1;background:var(--night);margin-top:0}
 
 @media (max-width:899px){
   .what{align-items:flex-end;min-height:auto;padding:62vh 0 72px}
@@ -131,6 +131,7 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.stage,.stage__canvas,.nav{transition:none}}
 </style>
+<script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ce3e439c-a4ae-4220-9852-ba8d9eac5bfd" data-domains="worldmodelsstockholm.se"></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.href;if(h.indexOf("luma.com/")>-1)umami.track(h.indexOf("worldmodels-stockholm")>-1?"Luma calendar click":"Luma event click");else if(h.indexOf("mailto:")===0)umami.track("Email click")});</script>
 </head>
@@ -152,7 +153,7 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
     <h1>World Models<br><span class="grad">Stockholm</span></h1>
     <p class="lead">A meetup in Stockholm for people interested in world models: AI that learns how the world works so it can predict what happens next.</p>
     <div class="btns">
-      <a class="btn btn--primary" href="https://luma.com/v3pe9rgn">Request a spot <span class="arrow">→</span></a>
+      <a class="btn btn--primary" href="https://luma.com/v3pe9rgn" data-luma-action="checkout" data-luma-event-id="evt-QTC2oBguFRRAlrZ" data-luma-utm-source="website">Request a spot <span class="arrow">→</span></a>
       <a class="btn btn--ghost" href="#what">What's a world model?</a>
     </div>
   </div>
@@ -200,8 +201,8 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
 </main>
 
 <footer><div class="wrap">
-  <span>World Models Stockholm</span>
-  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="https://luma.com/worldmodels-stockholm">Luma calendar</a><a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></nav>
+  <div class="foot__brand"><a class="foot__logo" href="/"><img src="assets/mark-112.webp" alt="" width="32" height="32"><span>World Models Stockholm</span></a> <span>Contact us: <a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></span></div>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="https://luma.com/worldmodels-stockholm">Get event invites</a></nav>
 </div></footer>
 
 <script>
