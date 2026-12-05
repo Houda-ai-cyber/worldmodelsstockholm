@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genie 3 explained: Google DeepMind&#x27;s world model, simply | World Models Stockholm</title>
+<meta name="description" content="Genie 3 is Google DeepMind&#x27;s world model that generates explorable 3D worlds from text in real time, at 720p and about 24 fps. How it works, its limits, how to try it (Project Genie) and what Genie 4 adds.">
+<meta name="theme-color" content="#edf2f3">
+<link rel="canonical" href="https://worldmodelsstockholm.se/learn/genie-3-explained/">
+<meta property="og:title" content="Genie 3 explained: Google DeepMind&#x27;s world model, simply | World Models Stockholm">
+<meta property="og:description" content="Genie 3 is Google DeepMind&#x27;s world model that generates explorable 3D worlds from text in real time, at 720p and about 24 fps. How it works, its limits, how to try it (Project Genie) and what Genie 4 adds.">
+<meta property="og:image" content="https://worldmodelsstockholm.se/assets/og-sky.jpg">
+<meta property="og:url" content="https://worldmodelsstockholm.se/learn/genie-3-explained/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://worldmodelsstockholm.se/#org", "name": "World Models Stockholm", "url": "https://worldmodelsstockholm.se/"}, {"@type": "Article", "headline": "Genie 3, explained simply", "description": "What Google DeepMind's Genie 3 world model is, how it generates playable worlds in real time, its limits, Project Genie access, and what Genie 4 adds.", "author": {"@type": "Person", "name": "Houda Abouelhouda", "jobTitle": "Founder, World Models Stockholm"}, "publisher": {"@id": "https://worldmodelsstockholm.se/#org"}, "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://worldmodelsstockholm.se/learn/genie-3-explained/", "image": "https://worldmodelsstockholm.se/assets/og-sky.jpg", "inLanguage": "en", "about": [{"@type": "Thing", "name": "Genie 3"}, {"@type": "Thing", "name": "World model"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Genie 3?", "acceptedAnswer": {"@type": "Answer", "text": "Genie 3 is a world model from Google DeepMind, announced in August 2025. From a text prompt it generates a 3D world you can walk around in real time, at 720p and around 24 frames per second, and it predicts each new frame from what came before and what you do."}}, {"@type": "Question", "name": "Can I try Genie 3?", "acceptedAnswer": {"@type": "Answer", "text": "Google opened Genie 3 to the public as Project Genie, an experimental Google Labs prototype, in January 2026. It started with Google AI Ultra subscribers aged 18+ in the US, each world lasts about 60 seconds, and access later widened to AI Ultra subscribers in more countries."}}, {"@type": "Question", "name": "Is Genie 3 a game engine?", "acceptedAnswer": {"@type": "Answer", "text": "No. A game engine runs hand-written rules and stored 3D assets. Genie 3 has no rules or assets: a neural network imagines every frame, learned from video. That's why it can make almost any world from a sentence, and also why physics and control can be imperfect."}}, {"@type": "Question", "name": "How is Genie 3 different from a video model like Veo or Sora?", "acceptedAnswer": {"@type": "Answer", "text": "A video model renders a fixed clip from start to finish. Genie 3 generates frame by frame in response to your actions, so the future depends on what you do. That action-conditioned prediction is what makes it a world model."}}, {"@type": "Question", "name": "What is Genie 4?", "acceptedAnswer": {"@type": "Answer", "text": "Genie 4 is the successor, announced by Google DeepMind on 27 October 2026. It adds natively generated audio and dialogue and lets you steer a world in real time with text, with Gemini guiding the simulation. It started as a research preview for trusted testers."}}, {"@type": "Question", "name": "Why does Genie matter for AGI?", "acceptedAnswer": {"@type": "Answer", "text": "Agents need somewhere to practise. If a world model can generate endless, varied, interactive worlds, robots and AI agents can train in them safely and cheaply. Google DeepMind presents the Genie models as a step toward that, and toward AGI."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://worldmodelsstockholm.se/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://worldmodelsstockholm.se/learn/"}, {"@type": "ListItem", "position": 3, "name": "Genie 3 explained", "item": "https://worldmodelsstockholm.se/learn/genie-3-explained/"}]}]}</script>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/mark-112.webp" alt="" width="30" height="30"><span>World Models Stockholm</span></a>
+  <div class="nav__links"><a href="/events/">Events</a><a href="/learn/" aria-current="page">Learn</a><a href="/join/">Join</a></div>
+  <a class="nav__cta" href="https://luma.com/worldmodels-stockholm">Follow</a>
+</div></nav>
+<main>
+<header class="sky"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/learn/">Learn</a> / Genie 3</div>
+  <h1>Genie 3, explained</h1>
+  <p class="lead">How Google DeepMind's world model turns one sentence into a world you can walk around in, what it can and can't do, and what Genie 4 adds.</p>
+  <div class="byline"><img src="/assets/mark-112.webp" alt="" width="36" height="36"><span>By Houda Abouelhouda, updated 5 December 2026, 8 min read</span></div>
+</div></header>
+
+<section class="band"><div class="wrap article">
+<div class="prose">
+  <div class="answer"><strong>Genie 3</strong> is a world model from Google DeepMind, announced in August 2025. You describe a world in a sentence and it <strong>generates it live, frame by frame, as you move through it</strong>, at 720p and around 24 frames per second. There's no game engine underneath: a neural network <strong>imagines every frame</strong> from what it has seen and what you just did.</div>
+
+  <h2 id="what">What Genie 3 does</h2>
+  <p>Type "a foggy harbour at dawn, seen from a small boat", and a few seconds later you're in it. Press a key to move forward and the next frame shows the harbour from a step further on. Turn around and the boats you passed are still there.</p>
+  <p>Nothing in that world was built by hand. There are no 3D models, no level design and no physics code. Genie 3 learned what worlds look like and how they change by watching enormous amounts of video, and it predicts the next moment every 40 milliseconds or so.</p>
+
+  <h2 id="how">How it works, in four steps</h2>
+  <ol>
+    <li><strong>A prompt sets the scene.</strong> Text (or, in Project Genie, a sketch image) describes the world and your character.</li>
+    <li><strong>You act.</strong> Each key press is an action: move, turn, jump.</li>
+    <li><strong>It predicts the next frame.</strong> Given everything it has generated so far plus your action, the model predicts what you'd see next. One frame at a time, in real time.</li>
+    <li><strong>It remembers.</strong> It keeps roughly the last minute of the world in view, so a wall you painted or a door you passed is still there when you look back.</li>
+  </ol>
+  <p>That third step is the heart of every world model: <em>state + action → next state</em>. It's the same idea as the moving point and the trail ahead of it on <a href="/">our home page</a>. If that's new to you, start with <a href="/learn/what-is-a-world-model/">What is a world model?</a></p>
+
+  <h2 id="timeline">From Genie 1 to Genie 4</h2>
+  <ul>
+    <li><strong>Early 2024, Genie 1.</strong> Learned to make playable 2D platformer games from unlabelled internet game videos. Its trick: it worked out what the "actions" were by itself, without anyone labelling the controls.</li>
+    <li><strong>Dec 2024, Genie 2.</strong> Moved to 3D worlds generated from a single image, usually staying consistent for 10 to 20 seconds.</li>
+    <li><strong>Aug 2025, Genie 3.</strong> Real time, from text, at 720p and around 24 fps, consistent for minutes instead of seconds. It also added "promptable world events": type "a storm rolls in" and the world changes while you're in it.</li>
+    <li><strong>Jan 2026, Project Genie.</strong> Google opened Genie 3 to the public as an experimental Google Labs prototype, first for Google AI Ultra subscribers aged 18+ in the US, with each world lasting about 60 seconds. In May 2026 it added worlds built from Google Street View and widened access to AI Ultra subscribers in more countries.</li>
+    <li><strong>Feb 2026, Waymo.</strong> Waymo built its own driving world model on top of Genie 3, to generate rare road situations for testing robotaxis.</li>
+    <li><strong>Oct 2026, Genie 4.</strong> Adds sound generated with the world, including characters who talk back, and lets you steer a world with text in real time, with Gemini guiding the simulation. It started as a research preview for trusted testers.</li>
+  </ul>
+
+  <h2 id="limits">What it can't do (yet)</h2>
+  <ul>
+    <li><strong>Short memory.</strong> About a minute of visual memory, so worlds can drift over longer sessions.</li>
+    <li><strong>Imperfect physics and control.</strong> Google itself says worlds may not always follow the prompt or real-world physics, and characters can be laggy or hard to control. Testers saw characters walk through walls.</li>
+    <li><strong>Short sessions.</strong> Project Genie caps each world at around 60 seconds.</li>
+    <li><strong>Hard things stay hard.</strong> Readable text in the world, several characters interacting, and exact real-world geography are still weak spots.</li>
+  </ul>
+
+  <h2 id="compare">Genie 3 vs video models vs game engines</h2>
+  <table>
+    <tr><th></th><th>Game engine</th><th>Video model (e.g. Veo, Sora)</th><th>Genie 3</th></tr>
+    <tr><td><strong>Made of</strong></td><td>Hand-written rules and 3D assets</td><td>A neural network</td><td>A neural network</td></tr>
+    <tr><td><strong>Interactive?</strong></td><td>Yes</td><td>No, it renders a fixed clip</td><td>Yes, every frame reacts to you</td></tr>
+    <tr><td><strong>Any world from a sentence?</strong></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td><strong>Exact physics</strong></td><td>Yes</td><td>No</td><td>No, it's learned and approximate</td></tr>
+  </table>
+  <p>Being interactive is the line that matters. A video model shows you <em>a</em> future. A world model shows you <em>the</em> future that follows from what you do.</p>
+
+  <h2 id="why">Why it matters</h2>
+  <p>Robots and AI agents learn by trying things, and the real world is slow, expensive and sometimes dangerous to practise in. A model that can generate endless, varied worlds on demand is a training ground. Google DeepMind has already dropped its SIMA game-playing agent into Genie 3 worlds to pursue goals, and Waymo is using it for driving. That's why Google DeepMind presents Genie as a step toward AGI, and why the next event at <a href="/events/">World Models Stockholm</a> asks whether world models are the path there.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>What is Genie 3?</h3>
+<p>Genie 3 is a world model from Google DeepMind, announced in August 2025. From a text prompt it generates a 3D world you can walk around in real time, at 720p and around 24 frames per second, and it predicts each new frame from what came before and what you do.</p>
+<h3>Can I try Genie 3?</h3>
+<p>Google opened Genie 3 to the public as Project Genie, an experimental Google Labs prototype, in January 2026. It started with Google AI Ultra subscribers aged 18+ in the US, each world lasts about 60 seconds, and access later widened to AI Ultra subscribers in more countries.</p>
+<h3>Is Genie 3 a game engine?</h3>
+<p>No. A game engine runs hand-written rules and stored 3D assets. Genie 3 has no rules or assets: a neural network imagines every frame, learned from video. That&#x27;s why it can make almost any world from a sentence, and also why physics and control can be imperfect.</p>
+<h3>How is Genie 3 different from a video model like Veo or Sora?</h3>
+<p>A video model renders a fixed clip from start to finish. Genie 3 generates frame by frame in response to your actions, so the future depends on what you do. That action-conditioned prediction is what makes it a world model.</p>
+<h3>What is Genie 4?</h3>
+<p>Genie 4 is the successor, announced by Google DeepMind on 27 October 2026. It adds natively generated audio and dialogue and lets you steer a world in real time with text, with Gemini guiding the simulation. It started as a research preview for trusted testers.</p>
+<h3>Why does Genie matter for AGI?</h3>
+<p>Agents need somewhere to practise. If a world model can generate endless, varied, interactive worlds, robots and AI agents can train in them safely and cheaply. Google DeepMind presents the Genie models as a step toward that, and toward AGI.</p>
+</div>
+<aside class="toc" aria-label="On this page">
+  
+  <a href="#what">What it does</a><a href="#how">How it works</a><a href="#timeline">Genie 1 to Genie 4</a><a href="#limits">Limits</a><a href="#compare">vs video models</a><a href="#why">Why it matters</a><a href="#faq">FAQ</a>
+</aside>
+</div></section>
+<section class="band"><div class="wrap"><div class="cta">
+  <div><h2>Hear about the next one</h2><p>Invites go out on Luma first. Follow the calendar and you'll get them.</p></div>
+  <div class="btns"><a class="btn btn--primary" href="https://luma.com/worldmodels-stockholm">Follow on Luma</a><a class="btn btn--ghost" href="/join/">Get involved</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+  <span>World Models Stockholm</span>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="https://luma.com/worldmodels-stockholm">Luma calendar</a></nav>
+</div></footer>
+</body>
+</html>

@@ -14,7 +14,7 @@ import {
 const TAU = Math.PI * 2;
 // add light into the canvas without touching its alpha, so the CSS sky behind shows through cleanly
 const GLOW = { transparent: true, depthWrite: false, blending: CustomBlending, blendEquation: AddEquation,
-  blendSrc: OneFactor, blendDst: OneFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor };
+  blendSrc: OneFactor, blendDst: OneFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneFactor };
 
 // ---------- deterministic random ----------
 let seed = 20261218;
@@ -85,7 +85,15 @@ function buildCloud(n) {
         x = rnd() * 6.8 - 3.4; z = rnd() * 6.8 - 3.4;
       }
     } while (Math.hypot(x, z) > 3.4);
-    wor[k] = x; wor[k + 1] = 0; wor[k + 2] = z;
+    let wy = 0;
+    if (rnd() < 0.3) {
+      // the island's underside: a rocky cone tapering to a point, so the world floats
+      const f = Math.pow(rnd(), 1.15);              // 0 just under the surface .. 1 the tip
+      const shrink = Math.pow(1 - f, 1.25) * (0.92 + rnd() * 0.08);
+      x *= shrink; z *= shrink;
+      wy = -(0.06 + f * 1.9) + gauss() * 0.04;
+    }
+    wor[k] = x; wor[k + 1] = wy; wor[k + 2] = z;
 
     // globe: latitude rings + longitude lines + scatter
     const R = 1.55;
@@ -135,7 +143,14 @@ void main(){
 
   // world: living terrain
   vec3 w = aWorld;
-  w.y = terrain(w.xz, uTime) - 0.35;
+  float rock = step(aWorld.y, -0.001);
+  w.y = mix(terrain(w.xz, uTime), aWorld.y - 0.2, rock) - 0.35;
+  // floating: the whole island slowly turns and hovers
+  w = rotY(w, uTime * 0.09);
+  w.y += sin(uTime * 0.7) * 0.28;
+  // a gentle rocking tilt, like something hanging in space
+  float tl = sin(uTime * 0.45) * 0.07; float ctl = cos(tl), stl = sin(tl);
+  w = vec3(w.x, ctl*w.y - stl*w.z, stl*w.y + ctl*w.z);
 
   // globe: slow spin
   vec3 o = rotY(aGlobe, uTime * 0.08 + 1.2);
@@ -153,16 +168,16 @@ void main(){
   // colour: cyan → violet → pink, keyed off a different property per shape
   vec3 cyan = vec3(0.37, 0.91, 1.0), violet = vec3(0.63, 0.48, 1.0), pink = vec3(1.0, 0.42, 0.84);
   float kg = clamp(r / 3.4 + aRnd.y * 0.25, 0.0, 1.0);
-  float kw = clamp((w.y + 0.75) / 0.95, 0.0, 1.0);
+  float kw = mix(clamp((w.y + 0.75) / 0.95, 0.0, 1.0), 0.15 + 0.2 * aRnd.y, rock);
   float kb = clamp(0.5 + aGlobe.y / 3.1 + aRnd.y * 0.2, 0.0, 1.0);
   float k = mix(mix(kg, kw, t1), kb, t2);
   vec3 col = k < 0.5 ? mix(cyan, violet, k * 2.0) : mix(violet, pink, (k - 0.5) * 2.0);
   // bright galactic core
-  col = mix(col, vec3(1.0, 0.95, 1.0), (1.0 - t1) * smoothstep(0.6, 0.0, r) * 0.7);
+  col = mix(col, vec3(1.0, 0.95, 1.0), (1.0 - t1) * (1.0 - smoothstep(0.0, 0.6, r)) * 0.7);
   vCol = col;
 
   float tw = 0.75 + 0.25 * sin(uTime * (1.0 + aRnd.y * 2.0) + aRnd.x * 60.0);
-  vA = tw * mix(0.55, 0.8, aRnd.y);
+  vA = tw * mix(0.75, 1.0, aRnd.y);
   gl_PointSize = uSize * uPx * (0.6 + aRnd.y * 0.9) / -mv.z;
 }`;
 
@@ -172,20 +187,27 @@ varying float vA;
 void main(){
   vec2 c = gl_PointCoord - 0.5;
   float d = length(c);
-  float a = smoothstep(0.5, 0.0, d);
+  float a = (1.0 - smoothstep(0.0, 0.5, d));
   a *= a;
-  gl_FragColor = vec4(vCol * a * vA, 1.0);
+  vec3 o = vCol * a * vA;
+  gl_FragColor = vec4(o, max(o.r, max(o.g, o.b)));
 }`;
 
-// distant static stars
-function buildStars(n) {
-  const pos = new Float32Array(n * 3);
-  const r2 = new Float32Array(n * 2);
+
+// a second, distant galaxy that stays behind the island and the globe
+function buildBgGalaxy(n) {
+  const pos = new Float32Array(n * 3), r2 = new Float32Array(n * 2);
   for (let i = 0; i < n; i++) {
-    const a = rnd() * TAU, b = Math.acos(2 * rnd() - 1), R = 14 + rnd() * 10;
-    pos[i * 3] = R * Math.sin(b) * Math.cos(a);
-    pos[i * 3 + 1] = R * Math.cos(b);
-    pos[i * 3 + 2] = R * Math.sin(b) * Math.sin(a);
+    let x, y, z;
+    if (rnd() < 0.12) {
+      const r = Math.abs(gauss()) * 0.4, a = rnd() * TAU;
+      x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.08;
+    } else {
+      const r = 0.3 + Math.pow(rnd(), 0.75) * 3.3, arm = Math.floor(rnd() * 3);
+      const a = r * 1.45 + arm * (TAU / 3) + gauss() * (0.16 + r * 0.07);
+      x = Math.cos(a) * r + gauss() * 0.05; z = Math.sin(a) * r + gauss() * 0.05; y = gauss() * 0.05;
+    }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
     r2[i * 2] = rnd(); r2[i * 2 + 1] = rnd();
   }
   const g = new BufferGeometry();
@@ -193,16 +215,23 @@ function buildStars(n) {
   g.setAttribute("aRnd", new BufferAttribute(r2, 2));
   return g;
 }
-const starVert = `
+const bgVert = `
 attribute vec2 aRnd;
-uniform float uTime, uPx;
+uniform float uTime, uPx, uFade;
 varying vec3 vCol; varying float vA;
 void main(){
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  float r = length(position.xz);
+  float a = uTime * (0.03 + 0.08 / (r + 0.6));
+  float c = cos(a), s = sin(a);
+  vec3 p = vec3(c*position.x + s*position.z, position.y, -s*position.x + c*position.z);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  vCol = mix(vec3(0.7, 0.8, 1.0), vec3(0.85, 0.75, 1.0), aRnd.x);
-  vA = (0.35 + 0.4 * aRnd.y) * (0.7 + 0.3 * sin(uTime * 0.7 + aRnd.x * 80.0));
-  gl_PointSize = (1.2 + aRnd.y * 1.8) * uPx;
+  vec3 cyan = vec3(0.37, 0.91, 1.0), violet = vec3(0.63, 0.48, 1.0), pink = vec3(1.0, 0.42, 0.84);
+  float k = clamp(r / 3.4 + aRnd.y * 0.25, 0.0, 1.0);
+  vec3 col = k < 0.5 ? mix(cyan, violet, k * 2.0) : mix(violet, pink, (k - 0.5) * 2.0);
+  vCol = mix(col, vec3(1.0, 0.95, 1.0), (1.0 - smoothstep(0.0, 0.6, r)) * 0.6);
+  vA = uFade * (0.8 + 0.4 * aRnd.y) * (0.75 + 0.25 * sin(uTime * (1.0 + aRnd.y * 2.0) + aRnd.x * 60.0));
+  gl_PointSize = 40.0 * uPx * (0.6 + aRnd.y * 0.9) / -mv.z;
 }`;
 
 // the agent and its predicted future, plus the Stockholm beacon
@@ -223,7 +252,7 @@ void main(){
 // ---------- camera shots ----------
 const SHOTS = {
   galaxy: { pos: [0, 1.9, 7.2], target: [0, -0.15, 0], m1: 0, m2: 0, wideShift: 0 },
-  world:  { pos: [0, 3.4, 7.2], target: [0, -0.35, 0], m1: 1, m2: 0, wideShift: -1.7 },
+  world:  { pos: [0, 2.5, 6.3], target: [0, -0.9, 0], m1: 1, m2: 0, wideShift: -1.85 },
   globe:  { pos: [0, 0.5, 7.0], target: [0, 0.1, 0], m1: 1, m2: 1, wideShift: -1.6 },
 };
 
@@ -253,14 +282,17 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
   cloud.frustumCulled = false;
   scene.add(cloud);
 
-  const starMat = new ShaderMaterial({
-    vertexShader: starVert, fragmentShader: pointFrag,
-    uniforms: { uTime: { value: 0 }, uPx: { value: dpr } },
-    ...GLOW,
+
+  const bgMat = new ShaderMaterial({
+    vertexShader: bgVert, fragmentShader: pointFrag,
+    uniforms: { uTime: { value: 0 }, uPx: { value: dpr }, uFade: { value: 0 } }, ...GLOW,
   });
-  const stars = new Points(buildStars(mobile ? 1200 : 2600), starMat);
-  stars.frustumCulled = false;
-  scene.add(stars);
+  const bg = new Points(buildBgGalaxy(mobile ? 16000 : 38000), bgMat);
+  bg.frustumCulled = false;
+  bg.position.set(0.3, -1.4, -6.5);
+  bg.scale.setScalar(1.75);
+  bg.rotation.set(1.05, 0, -0.35); // tilted towards the viewer so its spiral arms show
+  scene.add(bg);
 
   // fx: index 0 = agent, 1..FX_N-1 = predicted future, last = Stockholm beacon
   const FX = FX_N + 1;
@@ -290,7 +322,10 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     for (let i = 0; i < FX_N; i++) {
       const ahead = i * 0.11;
       const [x, z] = path(s + ahead);
-      fxPos[i * 3] = x; fxPos[i * 3 + 1] = height(x, z, time) - 0.35 + 0.08 + (i === 0 ? 0.04 : 0); fxPos[i * 3 + 2] = z;
+      const rc = Math.cos(time * 0.09), rs = Math.sin(time * 0.09);
+      fxPos[i * 3] = rc * x + rs * z;
+      fxPos[i * 3 + 1] = height(x, z, time) - 0.35 + 0.08 + (i === 0 ? 0.04 : 0) + Math.sin(time * 0.7) * 0.28;
+      fxPos[i * 3 + 2] = -rs * x + rc * z;
       const c = i === 0 ? white : cyan.clone().lerp(pink, i / FX_N);
       fxCol[i * 3] = c.r; fxCol[i * 3 + 1] = c.g; fxCol[i * 3 + 2] = c.b;
       const fade = i === 0 ? 1 : (1 - i / FX_N) * 0.9 * (0.6 + 0.4 * Math.sin(time * 4 - i * 0.7));
@@ -322,7 +357,7 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     camera.updateProjectionMatrix();
     cloudMat.uniforms.uPx.value = dpr * (h / 900);
     fxMat.uniforms.uPx.value = dpr * (h / 900);
-    starMat.uniforms.uPx.value = dpr;
+    if (typeof bgMat !== 'undefined') bgMat.uniforms.uPx.value = dpr * (h / 900);
   }
   resize();
   window.addEventListener("resize", resize);
@@ -366,7 +401,7 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     const narrow = camera.aspect < 1;
     const pull = narrow ? 1 + (1 - camera.aspect) * 1.25 : 1;
     const shift = wide ? S.wideShift : 0;
-    wantTgt.set(S.target[0] + shift, S.target[1] + (narrow && shot !== "galaxy" ? -1.25 : 0), S.target[2]);
+    wantTgt.set(S.target[0] + shift, S.target[1] + (narrow && shot !== "galaxy" ? (shot === "world" ? -1.7 : -1.25) : 0), S.target[2]);
     wantPos.set(S.pos[0] + shift + pointer.sx * 1.2, S.pos[1] - pointer.sy * 0.8, S.pos[2]).sub(wantTgt).multiplyScalar(pull).add(wantTgt);
     if (first) { cam.copy(wantPos); tgt.copy(wantTgt); }
     cam.lerp(wantPos, k); tgt.lerp(wantTgt, k);
@@ -376,7 +411,8 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     cloudMat.uniforms.uTime.value = time;
     cloudMat.uniforms.uM1.value = m1;
     cloudMat.uniforms.uM2.value = m2;
-    starMat.uniforms.uTime.value = time;
+    bgMat.uniforms.uTime.value = time;
+    bgMat.uniforms.uFade.value = Math.max(0, Math.min(1, (m2 - 0.3) / 0.6));
     updateFx(time, Math.max(0, Math.min(1, (m1 - 0.75) * 4)) * (1 - Math.min(1, m2 * 3)), Math.max(0, (m2 - 0.8) * 5));
     renderer.render(scene, camera);
     first = false;
@@ -435,6 +471,8 @@ async function boot() {
     window.__ready = true;
   }
 }
+// safety net: if the 3D hasn't started after 6 s (blocked script, old GPU, error), show the still image
+setTimeout(() => { if (!root.classList.contains("gl-ready")) root.classList.add("no-webgl"); }, 6000);
 canvas && canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); root.classList.add("no-webgl"); });
 const go = () => (window.requestIdleCallback ? window.requestIdleCallback(boot, { timeout: 700 }) : setTimeout(boot, 60));
 if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
