@@ -85,7 +85,15 @@ function buildCloud(n) {
         x = rnd() * 6.8 - 3.4; z = rnd() * 6.8 - 3.4;
       }
     } while (Math.hypot(x, z) > 3.4);
-    wor[k] = x; wor[k + 1] = 0; wor[k + 2] = z;
+    let wy = 0;
+    if (rnd() < 0.3) {
+      // the island's underside: a rocky cone tapering to a point, so the world floats
+      const f = Math.pow(rnd(), 1.15);              // 0 just under the surface .. 1 the tip
+      const shrink = Math.pow(1 - f, 1.25) * (0.92 + rnd() * 0.08);
+      x *= shrink; z *= shrink;
+      wy = -(0.06 + f * 1.9) + gauss() * 0.04;
+    }
+    wor[k] = x; wor[k + 1] = wy; wor[k + 2] = z;
 
     // globe: latitude rings + longitude lines + scatter
     const R = 1.55;
@@ -135,7 +143,11 @@ void main(){
 
   // world: living terrain
   vec3 w = aWorld;
-  w.y = terrain(w.xz, uTime) - 0.35;
+  float rock = step(aWorld.y, -0.001);
+  w.y = mix(terrain(w.xz, uTime), aWorld.y - 0.2, rock) - 0.35;
+  // floating: the whole island slowly turns and hovers
+  w = rotY(w, uTime * 0.09);
+  w.y += sin(uTime * 0.7) * 0.12;
 
   // globe: slow spin
   vec3 o = rotY(aGlobe, uTime * 0.08 + 1.2);
@@ -153,7 +165,7 @@ void main(){
   // colour: cyan → violet → pink, keyed off a different property per shape
   vec3 cyan = vec3(0.37, 0.91, 1.0), violet = vec3(0.63, 0.48, 1.0), pink = vec3(1.0, 0.42, 0.84);
   float kg = clamp(r / 3.4 + aRnd.y * 0.25, 0.0, 1.0);
-  float kw = clamp((w.y + 0.75) / 0.95, 0.0, 1.0);
+  float kw = mix(clamp((w.y + 0.75) / 0.95, 0.0, 1.0), 0.15 + 0.2 * aRnd.y, rock);
   float kb = clamp(0.5 + aGlobe.y / 3.1 + aRnd.y * 0.2, 0.0, 1.0);
   float k = mix(mix(kg, kw, t1), kb, t2);
   vec3 col = k < 0.5 ? mix(cyan, violet, k * 2.0) : mix(violet, pink, (k - 0.5) * 2.0);
@@ -223,7 +235,7 @@ void main(){
 // ---------- camera shots ----------
 const SHOTS = {
   galaxy: { pos: [0, 1.9, 7.2], target: [0, -0.15, 0], m1: 0, m2: 0, wideShift: 0 },
-  world:  { pos: [0, 3.4, 7.2], target: [0, -0.35, 0], m1: 1, m2: 0, wideShift: -1.7 },
+  world:  { pos: [0, 2.4, 11.2], target: [0, -0.95, 0], m1: 1, m2: 0, wideShift: -3.0 },
   globe:  { pos: [0, 0.5, 7.0], target: [0, 0.1, 0], m1: 1, m2: 1, wideShift: -1.6 },
 };
 
@@ -290,7 +302,10 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     for (let i = 0; i < FX_N; i++) {
       const ahead = i * 0.11;
       const [x, z] = path(s + ahead);
-      fxPos[i * 3] = x; fxPos[i * 3 + 1] = height(x, z, time) - 0.35 + 0.08 + (i === 0 ? 0.04 : 0); fxPos[i * 3 + 2] = z;
+      const rc = Math.cos(time * 0.09), rs = Math.sin(time * 0.09);
+      fxPos[i * 3] = rc * x + rs * z;
+      fxPos[i * 3 + 1] = height(x, z, time) - 0.35 + 0.08 + (i === 0 ? 0.04 : 0) + Math.sin(time * 0.7) * 0.12;
+      fxPos[i * 3 + 2] = -rs * x + rc * z;
       const c = i === 0 ? white : cyan.clone().lerp(pink, i / FX_N);
       fxCol[i * 3] = c.r; fxCol[i * 3 + 1] = c.g; fxCol[i * 3 + 2] = c.b;
       const fade = i === 0 ? 1 : (1 - i / FX_N) * 0.9 * (0.6 + 0.4 * Math.sin(time * 4 - i * 0.7));
@@ -366,7 +381,7 @@ async function start({ canvas, reducedMotion, mobile, onReady }) {
     const narrow = camera.aspect < 1;
     const pull = narrow ? 1 + (1 - camera.aspect) * 1.25 : 1;
     const shift = wide ? S.wideShift : 0;
-    wantTgt.set(S.target[0] + shift, S.target[1] + (narrow && shot !== "galaxy" ? -1.25 : 0), S.target[2]);
+    wantTgt.set(S.target[0] + shift, S.target[1] + (narrow && shot !== "galaxy" ? (shot === "world" ? -1.7 : -1.25) : 0), S.target[2]);
     wantPos.set(S.pos[0] + shift + pointer.sx * 1.2, S.pos[1] - pointer.sy * 0.8, S.pos[2]).sub(wantTgt).multiplyScalar(pull).add(wantTgt);
     if (first) { cam.copy(wantPos); tgt.copy(wantTgt); }
     cam.lerp(wantPos, k); tgt.lerp(wantTgt, k);
