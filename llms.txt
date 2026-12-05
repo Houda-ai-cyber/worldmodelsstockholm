@@ -1,0 +1,15 @@
+# World Models Stockholm
+
+> World Models Stockholm is a community in Stockholm, Sweden, for world models in AI: systems that learn how the world works so they can predict what happens next and plan by imagining. Founded in 2026 by Houda Abouelhouda. It runs monthly, numbered in-person events (expert panel, open debate, afterwork) and publishes free plain-English learning material.
+
+## Events
+- [Events and archive](https://worldmodelsstockholm.se/events/): upcoming events and recaps of past ones
+- [#1 World Models: Path to AGI?](https://worldmodelsstockholm.se/events/1-path-to-agi/): Fri 18 Dec 2026, 18:00-20:00, Underverket Coworking, Surbrunnsgatan 10, Stockholm. Free, register on Luma: https://luma.com/v3pe9rgn
+
+## Learn
+- [What is a world model? Explained simply](https://worldmodelsstockholm.se/learn/what-is-a-world-model/): definition, how world models work, world models vs LLMs, key milestones (World Models 2018, MuZero, Dreamer, JEPA, Genie 3, Cosmos), and the AGI debate
+- [World models from scratch](https://worldmodelsstockholm.se/learn/world-models-from-scratch/): free 20-module course from CNNs to JEPA and a mini Genie
+- [Learn hub and reading list](https://worldmodelsstockholm.se/learn/): key papers on world models
+
+## Community
+- [Join](https://worldmodelsstockholm.se/join/): membership is free via the Luma calendar https://luma.com/worldmodels-stockholm
