@@ -15,7 +15,7 @@ LUMA_EVENT = "https://luma.com/v3pe9rgn"
 LUMA_CAL = "https://luma.com/worldmodels-stockholm"
 TODAY = "2026-12-05"
 
-ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "World Models Stockholm", "url": f"{SITE}/"}
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "World Models Stockholm", "url": f"{SITE}/", "email": "hello@worldmodelsstockholm.se"}
 AUTHOR = {"@type": "Person", "name": "Houda Abouelhouda", "jobTitle": "Founder, World Models Stockholm"}
 
 
@@ -32,7 +32,7 @@ def nav(active):
 
 FOOTER = f'''<footer><div class="wrap">
   <span>World Models Stockholm</span>
-  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="{LUMA_CAL}">Luma calendar</a></nav>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="{LUMA_CAL}">Luma calendar</a><a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></nav>
 </div></footer>'''
 
 
@@ -61,6 +61,8 @@ def page(path, *, title, description, active, body, schema=None, og_image="/asse
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{ld}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ce3e439c-a4ae-4220-9852-ba8d9eac5bfd" data-domains="worldmodelsstockholm.se"></script>
+<script>document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.href;if(h.indexOf("luma.com/")>-1)umami.track(h.indexOf("worldmodels-stockholm")>-1?"Luma calendar click":"Luma event click");else if(h.indexOf("mailto:")===0)umami.track("Email click")}});</script>
 </head>
 <body>
 {nav(active)}
@@ -520,7 +522,8 @@ def join():
 </div></header>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><h2>Want to help?</h2></div><p class="lead" style="max-width:440px">Use the Contact button on our Luma calendar, or find us at the next event.</p></div>
+  <div class="head"><div><h2>Want to help?</h2></div><p class="lead" style="max-width:440px">Email us at <a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a>, or find us at the next event.</p></div>
+  <div class="btns" style="margin:-8px 0 28px"><a class="btn btn--primary" href="mailto:hello@worldmodelsstockholm.se">Contact us</a></div>
   <div class="grid">
     <div class="card"><h3>Speak</h3><p>If you work on world models, in research or in a product, we'd like to hear from you for a future panel.</p></div>
     <div class="card" style="--c:var(--violet)"><h3>Host</h3><p>Have a room in Stockholm that fits 30 to 80 people? We're always looking for venues.</p></div>

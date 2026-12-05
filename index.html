@@ -21,7 +21,7 @@
 <script>document.documentElement.classList.add("js");setTimeout(function(){var r=document.documentElement;if(!r.classList.contains("gl-ready"))r.classList.add("no-webgl")},6000)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://worldmodelsstockholm.se/#org","name":"World Models Stockholm","url":"https://worldmodelsstockholm.se/","logo":"https://worldmodelsstockholm.se/assets/logo.png","description":"Stockholm's community for world models in AI: panels, debates and afterworks for researchers, founders and the curious.","founder":{"@type":"Person","name":"Houda Abouelhouda","jobTitle":"AI Technology Leader, Founder of World Models Stockholm"},"sameAs":["https://luma.com/worldmodels-stockholm"],"areaServed":{"@type":"City","name":"Stockholm"}},
+{"@type":"Organization","@id":"https://worldmodelsstockholm.se/#org","name":"World Models Stockholm","url":"https://worldmodelsstockholm.se/","logo":"https://worldmodelsstockholm.se/assets/logo.png","description":"Stockholm's community for world models in AI: panels, debates and afterworks for researchers, founders and the curious.","founder":{"@type":"Person","name":"Houda Abouelhouda","jobTitle":"AI Technology Leader, Founder of World Models Stockholm"},"email":"hello@worldmodelsstockholm.se","sameAs":["https://luma.com/worldmodels-stockholm"],"areaServed":{"@type":"City","name":"Stockholm"}},
 {"@type":"Event","name":"World Models Stockholm #1: Path to AGI?","startDate":"2026-12-18T18:00:00+01:00","endDate":"2026-12-18T20:00:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Underverket Coworking","address":{"@type":"PostalAddress","streetAddress":"Surbrunnsgatan 10","postalCode":"113 48","addressLocality":"Stockholm","addressCountry":"SE"}},"image":["https://worldmodelsstockholm.se/assets/event-cover.jpg"],"description":"A panel with three perspectives (research, data and building) and an open debate on whether world models are the path to AGI, followed by an afterwork.","organizer":{"@id":"https://worldmodelsstockholm.se/#org"},"offers":{"@type":"Offer","url":"https://luma.com/v3pe9rgn","price":"0","priceCurrency":"SEK","availability":"https://schema.org/InStock","validFrom":"2026-11-25T00:00:00+01:00"}}
 ]}
 </script>
@@ -131,6 +131,8 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.stage,.stage__canvas,.nav{transition:none}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ce3e439c-a4ae-4220-9852-ba8d9eac5bfd" data-domains="worldmodelsstockholm.se"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.href;if(h.indexOf("luma.com/")>-1)umami.track(h.indexOf("worldmodels-stockholm")>-1?"Luma calendar click":"Luma event click");else if(h.indexOf("mailto:")===0)umami.track("Email click")});</script>
 </head>
 <body>
 <div class="stage" aria-hidden="true">
@@ -169,7 +171,7 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
       <div class="btns"><a class="btn btn--ghost" href="/learn/what-is-a-world-model/">Read more</a></div>
       <form class="study" id="study" action="#" method="post" novalidate>
         <h3>Study group</h3>
-        <p>Work through our free course with others in Stockholm, one module at a time. Starts in January.</p>
+        <p>For researchers and engineers. We work through the fundamentals of world models, from VAEs to JEPA, and read the latest papers together in Stockholm. Starts in January.</p>
         <div class="btns study__links"><a class="btn btn--ghost" href="/learn/world-models-from-scratch/">See the 20 modules</a><a class="btn btn--ghost" href="/learn/#papers">Papers that shaped the field</a></div>
         <label for="study-email">Your email</label>
         <div class="study__row">
@@ -199,7 +201,7 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
 
 <footer><div class="wrap">
   <span>World Models Stockholm</span>
-  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="https://luma.com/worldmodels-stockholm">Luma calendar</a></nav>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="https://luma.com/worldmodels-stockholm">Luma calendar</a><a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a></nav>
 </div></footer>
 
 <script>
@@ -215,18 +217,21 @@ footer{position:relative;z-index:1;background:var(--water);margin-top:0}
 })();
 </script>
 <script>
-/* Study group sign-up. The email service (MailerLite or Brevo) isn't connected yet:
-   set STUDY_ENDPOINT to its form URL to make this live. */
+/* study group sign-up: sends the email to MailerLite (group "Study group", double opt-in).
+   MailerLite then emails the person a link to confirm. */
 (function(){
-  var STUDY_ENDPOINT="";
+  var STUDY_ENDPOINT="https://assets.mailerlite.com/jsonp/2848768/forms/206038637993789100/subscribe";
   var f=document.getElementById("study");if(!f)return;
-  var msg=f.querySelector(".study__msg"),inp=f.querySelector("input");
+  var msg=f.querySelector(".study__msg"),inp=f.querySelector("input"),btn=f.querySelector("button[type=submit]");
   f.addEventListener("submit",function(e){
     e.preventDefault();msg.className="study__msg";
     if(!inp.value||!inp.checkValidity()){msg.textContent="Enter a valid email address, like name@example.com.";msg.className="study__msg err";inp.focus();return}
-    if(!STUDY_ENDPOINT){msg.textContent="Sign-up opens soon. Follow us on Luma to hear when.";return}
-    var d=new FormData(f);
-    fetch(STUDY_ENDPOINT,{method:"POST",body:d,mode:"no-cors"}).then(function(){msg.textContent="Check your inbox to confirm your email.";f.reset()}).catch(function(){msg.textContent="That didn't go through. Check your connection and try again.";msg.className="study__msg err"});
+    var d=new URLSearchParams();d.append("fields[email]",inp.value.trim());d.append("ml-submit","1");d.append("anticsrf","true");
+    btn.disabled=true;msg.textContent="Sending...";
+    fetch(STUDY_ENDPOINT,{method:"POST",body:d}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.success)throw 0;
+      msg.textContent="Almost there. Check your inbox and click the link to confirm.";if(window.umami)umami.track("Study group signup");f.reset();
+    }).catch(function(){msg.textContent="That didn't go through. Try again in a minute, or email hello@worldmodelsstockholm.se.";msg.className="study__msg err"}).then(function(){btn.disabled=false});
   });
 })();
 </script>
