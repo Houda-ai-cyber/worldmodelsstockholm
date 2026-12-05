@@ -48,7 +48,7 @@ def page(path, *, title, description, active, body, schema=None, og_image="/asse
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
-<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#0b0c22">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">

@@ -162,7 +162,7 @@ void main(){
   vCol = col;
 
   float tw = 0.75 + 0.25 * sin(uTime * (1.0 + aRnd.y * 2.0) + aRnd.x * 60.0);
-  vA = tw * mix(0.55, 0.8, aRnd.y);
+  vA = tw * mix(0.75, 1.0, aRnd.y);
   gl_PointSize = uSize * uPx * (0.6 + aRnd.y * 0.9) / -mv.z;
 }`;
 

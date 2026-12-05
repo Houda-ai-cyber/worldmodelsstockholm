@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>World Models Stockholm | Stockholm's community for world models in AI</title>
 <meta name="description" content="World Models Stockholm is the community for world models in Stockholm: AI that learns how the world works and predicts what happens next. Panels, debates and afterworks. Next: Path to AGI?, Fri 18 Dec 2026.">
-<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#0b0c22">
 <link rel="canonical" href="https://worldmodelsstockholm.se/">
 <meta property="og:title" content="World Models Stockholm">
 <meta property="og:description" content="Stockholm's community for world models in AI. Next: World Models, Path to AGI? Fri 18 Dec 2026, Underverket.">
@@ -41,7 +41,7 @@
    Transparent "windows" reveal it (hero = galaxy, what = the model's world, join = the globe);
    solid panels slide over it. */
 :root{
-  --night:#05060d; --panel:#090b16; --panel-2:#0d1020; --card:rgba(255,255,255,.035); --glass:rgba(9,11,22,.58);
+  --night:#0b0c22; --panel:#090b16; --panel-2:#0d1020; --card:rgba(255,255,255,.035); --glass:rgba(9,11,22,.58);
   --line:rgba(214,222,255,.1); --line-2:rgba(214,222,255,.16);
   --text:#e8ebf6; --soft:#c3c8da; --muted:#9097b0; --faint:#646b86;
   --cyan:#5ee7ff; --violet:#a07bff; --pink:#ff6ad5;
@@ -69,8 +69,8 @@ h4{font-size:18px;line-height:1.25;letter-spacing:-.015em}
 
 /* the 3D stage */
 .stage{position:fixed;inset:0 0 auto 0;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(70% 60% at 50% 42%,#141331 0%,#0a0a1c 45%,var(--night) 100%)}
-.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(5,6,13,.7) 100%)}
+  background:radial-gradient(75% 65% at 50% 42%,#272566 0%,#15153a 45%,#0b0c22 100%)}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(11,12,34,.45) 100%)}
 .stage__canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease-out}
 .gl-ready .stage__canvas{opacity:1}
 .stage__poster{display:none;position:absolute;inset:0}
@@ -78,7 +78,13 @@ h4{font-size:18px;line-height:1.25;letter-spacing:-.015em}
 html:not(.js) .stage__poster,.no-webgl .stage__poster{display:block}
 
 .window{position:relative;z-index:1}
-.solid{position:relative;z-index:1;background:var(--panel)}
+.solid{position:relative;z-index:1;background:#eef0f7;color:var(--text);
+  --text:#12152a; --soft:#3b4160; --muted:#5f6582; --faint:#8a90a8;
+  --line:rgba(18,21,42,.1); --line-2:rgba(18,21,42,.18); --card:#ffffff; --panel-2:#ffffff;
+  --cyan:#0a8fb3; --violet:#6b46e0; --pink:#c42f9a; --glass:rgba(255,255,255,.8);}
+.solid .btn--ghost{background:#fff;backdrop-filter:none}
+.solid .btn--primary{color:#fff;box-shadow:0 8px 26px rgba(107,70,224,.25)}
+.solid .card,.solid .event,.solid .trio>*{box-shadow:0 1px 2px rgba(18,21,42,.04),0 10px 30px rgba(18,21,42,.05)}
 .round-t{border-top-left-radius:var(--r);border-top-right-radius:var(--r);box-shadow:0 -1px 0 var(--line)}
 .round-b{border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
 
