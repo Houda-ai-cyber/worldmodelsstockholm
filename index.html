@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Models Stockholm | Stockholm's community for world models</title>
+<meta name="description" content="World Models Stockholm is the community for world models in Stockholm: AI that learns how the world works. Panels, debates and afterworks for researchers, founders and the curious.">
+<meta property="og:title" content="World Models Stockholm">
+<meta property="og:description" content="Stockholm's community for world models. Next: World Models, Path to AGI? Fri 18 Dec 2026.">
+<meta property="og:image" content="event-cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://worldmodelsstockholm.se/">
+<link rel="canonical" href="https://worldmodelsstockholm.se/">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Event",
+ "name":"World Models Stockholm AW: Path to AGI?",
+ "startDate":"2026-12-18T18:00:00+01:00","endDate":"2026-12-18T20:00:00+01:00",
+ "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+ "eventStatus":"https://schema.org/EventScheduled",
+ "location":{"@type":"Place","name":"Underverket Coworking","address":{"@type":"PostalAddress","streetAddress":"Surbrunnsgatan 10","addressLocality":"Stockholm","addressCountry":"SE"}},
+ "image":["event-cover.jpg"],
+ "description":"A panel and open debate on whether world models are the path to AGI, followed by an afterwork.",
+ "organizer":{"@type":"Organization","name":"World Models Stockholm","url":"https://worldmodelsstockholm.se"},
+ "offers":{"@type":"Offer","url":"https://luma.com/v3pe9rgn","price":"0","priceCurrency":"SEK","availability":"https://schema.org/InStock"}
+}
+</script>
+<style>
+:root{
+  --bg:#05060d; --bg2:#0a0c18; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --text:#e9ecf5; --muted:#9aa1b8; --cyan:#5ee7ff; --violet:#a07bff; --pink:#ff6ad5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.brand img{width:34px;height:34px;border-radius:50%}
+nav .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--text)}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 120%,rgba(160,123,255,.18),transparent 60%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:url(galaxy.jpg) center/cover no-repeat;opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.35) 0%,rgba(5,6,13,.15) 45%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:60px}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
+.hero p.lead{text-shadow:0 2px 14px rgba(5,6,13,.9);font-size:clamp(17px,2.2vw,21px);color:#c9cee0;max-width:640px;margin:0 auto 36px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05060d;box-shadow:0 0 32px rgba(94,231,255,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(160,123,255,.4)}
+.btn.ghost{border:1px solid rgba(255,255,255,.22);color:var(--text);backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:var(--cyan)}
+
+section{padding:110px 0}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:14px 0 22px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.intro p{color:#c3c8da;font-size:18px;margin-bottom:18px}
+.compare{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.compare div{padding:24px 26px}
+.compare div+div{border-top:1px solid var(--line)}
+.compare b{display:block;font-size:20px;margin-top:6px}
+.compare span.dim{color:var(--muted)}
+
+.event{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.card{display:grid;grid-template-columns:420px 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.card img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;align-self:center}
+.card .body{padding:40px}
+.card h3{font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:10px 0 16px}
+.meta{color:#c3c8da;margin-bottom:24px;font-size:16px}
+.agenda{list-style:none;margin:0 0 30px;border-top:1px solid var(--line)}
+.agenda li{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:#c9cee0}
+.agenda li .mono{min-width:52px;color:var(--cyan);font-size:13px;padding-top:2px}
+
+.persp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.persp>div{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card)}
+.persp h4{font-size:18px;margin:8px 0 8px}
+.persp p{color:var(--muted);font-size:15px}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.how>div{padding-top:20px;border-top:2px solid transparent;border-image:linear-gradient(90deg,var(--cyan),var(--violet)) 1}
+.how h4{font-size:17px;margin:6px 0}
+.how p{color:var(--muted);font-size:15px}
+
+.join{text-align:center;position:relative;overflow:hidden}
+.join::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(160,123,255,.16),transparent 60%)}
+.join .wrap{position:relative}
+.join p{color:#c3c8da;max-width:560px;margin:0 auto 34px;font-size:18px}
+
+.founder{display:flex;gap:28px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:32px;background:var(--card);max-width:760px;margin:0 auto}
+.founder img{width:92px;height:92px;border-radius:50%;flex:none}
+.founder h4{font-size:20px}
+.founder p{color:var(--muted);font-size:15px;margin-top:6px}
+.founder a{color:var(--cyan);text-decoration:none}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+
+@media (max-width:860px){
+  nav .links{display:none}
+  .intro,.card{grid-template-columns:1fr}
+  .card img{aspect-ratio:1/1;height:auto}
+  .card .body{padding:28px}
+  .persp{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr 1fr}
+  section{padding:80px 0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .how{grid-template-columns:1fr}
+  .founder{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="logo.png" alt="">World Models Stockholm</a>
+  <div class="links"><a href="#what">What are world models</a><a href="#next">Next event</a><a href="#join">Join</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mono">Stockholm · Est. 2026</div>
+    <h1>World Models<br><span class="grad">Stockholm</span></h1>
+    <p class="lead">Stockholm's community for world models: AI that learns how the world works, not just what to say. Panels, debates and afterworks for researchers, founders and the curious.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://luma.com/v3pe9rgn">Join us on 18 Dec</a>
+      <a class="btn ghost" href="https://luma.com/worldmodels-stockholm">Follow the calendar</a>
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap intro">
+    <div>
+      <div class="mono">What are world models?</div>
+      <h2>Teaching machines to <span class="grad">imagine the world</span></h2>
+      <p>A world model is an AI that builds an internal picture of how the world works, then uses it to predict what happens next and plan what to do.</p>
+      <p>It's the idea behind robots that adapt when something unexpected happens, games that build themselves as you play, AI-generated worlds like Google's Genie 3, and Yann LeCun's bet on the road to AGI.</p>
+      <p>It's one of the most debated ideas in AI right now. We think Stockholm should have a room dedicated to it.</p>
+    </div>
+    <div class="compare">
+      <div><span class="mono">Large language models</span><b><span class="dim">predict the</span> next word</b></div>
+      <div><span class="mono">World models</span><b><span class="dim">predict</span> <span class="grad">what happens next in the world</span></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="next" class="event">
+  <div class="wrap">
+    <div class="mono">Next event · #1</div>
+    <h2>World Models: <span class="grad">Path to AGI?</span></h2>
+    <div class="card">
+      <img src="event-cover.jpg" alt="World Models: Path to AGI? event cover">
+      <div class="body">
+        <div class="mono">Fri 18 Dec 2026 · 18:00–20:00</div>
+        <h3>The first gathering of World Models Stockholm</h3>
+        <div class="meta">Underverket Coworking, Surbrunnsgatan 10, Stockholm</div>
+        <ul class="agenda">
+          <li><span class="mono">18:00</span>Doors open, grab a drink</li>
+          <li><span class="mono">18:15</span>Panel: three perspectives on world models</li>
+          <li><span class="mono">18:45</span>Open debate: the missing piece for AGI, or a detour?</li>
+          <li><span class="mono">19:15</span>Afterwork and mingling</li>
+        </ul>
+        <a class="btn primary" href="https://luma.com/v3pe9rgn">Request to join</a>
+      </div>
+    </div>
+    <div class="persp">
+      <div><div class="mono">01 · Research</div><h4>How machines represent the world</h4><p>An academic view on what's genuinely new, and what's an old AI idea coming back.</p></div>
+      <div><div class="mono">02 · Data</div><h4>What world models learn from</h4><p>The real-world video and sensor data that every world model is trained on.</p></div>
+      <div><div class="mono">03 · Building</div><h4>Putting world models to work</h4><p>What it takes to build them, and where they're heading next.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="mono">How it works</div>
+    <h2>A community, <span class="grad">not a one-off</span></h2>
+    <div class="how">
+      <div><div class="mono">Monthly</div><h4>Numbered events</h4><p>A regular evening in Stockholm, so you always know when the next one is.</p></div>
+      <div><div class="mono">Debate</div><h4>Not a showcase</h4><p>Short panels, then an open debate the whole room joins.</p></div>
+      <div><div class="mono">Open</div><h4>No PhD needed</h4><p>Researchers, engineers, founders, investors, game developers and the curious.</p></div>
+      <div><div class="mono">Recaps</div><h4>Learn in public</h4><p>Takeaways and readings shared after every event.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap">
+    <div class="mono">Join</div>
+    <h2>Be in the room <span class="grad">early</span></h2>
+    <p>Follow the calendar to get every event first. Spots are limited and guests are approved, so request to join early.</p>
+    <div class="btns" style="margin-bottom:70px">
+      <a class="btn primary" href="https://luma.com/worldmodels-stockholm">Follow on Luma</a>
+      <a class="btn ghost" href="https://luma.com/v3pe9rgn">Join #1 on 18 Dec</a>
+    </div>
+    <div class="founder">
+      <img src="logo.png" alt="">
+      <div style="text-align:left">
+        <div class="mono">Founder</div>
+        <h4>Houda Abouelhouda</h4>
+        <p>AI Technology Leader. Building world models from scratch, from CNNs to JEPA, and sharing the journey. <a href="https://github.com/Houda-ai-cyber">GitHub →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>© 2026 World Models Stockholm</span>
+  <span><a href="https://luma.com/worldmodels-stockholm">Luma</a> · <a href="https://github.com/Houda-ai-cyber">GitHub</a></span>
+</div></footer>
+
+</body>
+</html>
