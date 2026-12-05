@@ -13,11 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://worldmodelsstockholm.se"
 LUMA_EVENT = "https://luma.com/v3pe9rgn"
 LUMA_CAL = "https://luma.com/worldmodels-stockholm"
-GITHUB = "https://github.com/Houda-ai-cyber"
 TODAY = "2026-12-05"
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "World Models Stockholm", "url": f"{SITE}/"}
-AUTHOR = {"@type": "Person", "name": "Houda Abouelhouda", "jobTitle": "Founder, World Models Stockholm", "sameAs": [GITHUB]}
+AUTHOR = {"@type": "Person", "name": "Houda Abouelhouda", "jobTitle": "Founder, World Models Stockholm"}
 
 
 def nav(active):
@@ -27,13 +26,13 @@ def nav(active):
     return f'''<nav class="nav" aria-label="Main"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/mark-112.webp" alt="" width="30" height="30"><span>World Models Stockholm</span></a>
   <div class="nav__links">{a("/events/", "Events", "events")}{a("/learn/", "Learn", "learn")}{a("/join/", "Join", "join")}</div>
-  <a class="nav__cta" href="{LUMA_EVENT}">Join #1 →</a>
+  <a class="nav__cta" href="{LUMA_CAL}">Follow</a>
 </div></nav>'''
 
 
 FOOTER = f'''<footer><div class="wrap">
-  <span>© 2026 World Models Stockholm</span>
-  <span><a href="/events/">Events</a> · <a href="/learn/">Learn</a> · <a href="/join/">Join</a> · <a href="{LUMA_CAL}">Luma</a> · <a href="{GITHUB}">GitHub</a></span>
+  <span>World Models Stockholm</span>
+  <nav class="foot" aria-label="Footer"><a href="/events/">Events</a><a href="/learn/">Learn</a><a href="/join/">Join</a><a href="{LUMA_CAL}">Luma calendar</a></nav>
 </div></footer>'''
 
 
@@ -48,7 +47,7 @@ def page(path, *, title, description, active, body, schema=None, og_image="/asse
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
-<meta name="theme-color" content="#0b0c22">
+<meta name="theme-color" content="#edf2f3">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
@@ -59,7 +58,7 @@ def page(path, *, title, description, active, body, schema=None, og_image="/asse
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -92,8 +91,8 @@ def breadcrumb_ld(*items):
 
 
 CTA = f'''<section class="band"><div class="wrap"><div class="cta">
-  <div><h2>Be in the room <span class="grad">early</span></h2><p>Follow the calendar and you'll get every World Models Stockholm invite first.</p></div>
-  <div class="btns"><a class="btn btn--primary" href="{LUMA_CAL}">Follow on Luma →</a><a class="btn btn--ghost" href="/join/">Ways to join</a></div>
+  <div><h2>Hear about the next one</h2><p>Invites go out on Luma first. Follow the calendar and you'll get them.</p></div>
+  <div class="btns"><a class="btn btn--primary" href="{LUMA_CAL}">Follow on Luma</a><a class="btn btn--ghost" href="/join/">Get involved</a></div>
 </div></div></section>'''
 
 # ---------------------------------------------------------------- events
@@ -101,11 +100,11 @@ EVENT1 = {
     "path": "/events/1-path-to-agi/",
     "num": 1,
     "name": "World Models: Path to AGI?",
-    "date": "Fri 18 Dec 2026 · 18:00–20:00",
+    "date": "Friday 18 December 2026, 18:00–20:00",
     "start": "2026-12-18T18:00:00+01:00",
     "end": "2026-12-18T20:00:00+01:00",
     "venue": "Underverket Coworking, Surbrunnsgatan 10, Stockholm",
-    "summary": "Three perspectives on world models (research, data and building), then an open debate: are world models the missing piece for AGI, or a detour?",
+    "summary": "A researcher, someone who works with the data, and a builder each give a short take on world models. Then the room debates one question: are world models how we get to AGI, or a detour?",
 }
 
 
@@ -122,36 +121,36 @@ def events_hub():
     e = EVENT1
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), (None, "Events"))}
-  <h1>Events, <span class="grad">numbered</span></h1>
-  <p class="lead">One evening a month in Stockholm: short panels, an open debate and an afterwork. Every event gets a page here, and after it happens that page becomes its archive: recap, slides and readings.</p>
+  <h1>Events</h1>
+  <p class="lead">We meet in Stockholm for a short panel, a debate and a drink afterwards. Each event has its own page, and after the evening we add what was said and what to read next.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Upcoming</div><h2>Next up</h2></div></div>
+  <div class="head"><div><h2>Next event</h2></div></div>
   <a class="event" href="{e['path']}">
     <img src="/assets/event-cover.jpg" alt="World Models: Path to AGI? event cover" width="1080" height="1080" loading="lazy">
     <div class="event__body">
-      <div><span class="tag live">#{e['num']} · Registration open</span></div>
+      <div><span class="tag live">#{e['num']}, open for requests</span></div>
       <div class="mono c">{e['date']}</div>
       <h3>{e['name']}</h3>
       <p>{e['summary']}</p>
-      <p style="color:var(--muted)">◎ {e['venue']}</p>
-      <div class="btns"><span class="btn btn--primary">See the event →</span></div>
+      <p style="color:var(--muted)">{e['venue']}</p>
+      <div class="btns"><span class="btn btn--primary">Event page</span></div>
     </div>
   </a>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Archive</div><h2>Past events</h2></div></div>
-  <div class="empty"><b>The archive starts on 18 December.</b>After every event, its page gets a written recap, the key takeaways from the debate, the panel's slides and reading list, and from 2027, recordings. So if you miss one, you can still learn from it.</div>
+  <div class="head"><div><h2>Past events</h2></div></div>
+  <div class="empty"><b>Nothing here yet.</b>The first event is on 18 December. Afterwards we'll post a short write-up of the debate and the readings the panel mentioned, so you can catch up if you couldn't come.</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Format</div><h2>What every event looks like</h2></div></div>
+  <div class="head"><div><h2>How an evening runs</h2></div></div>
   <div class="grid">
-    <div class="card"><div class="mono">18:00</div><h3>Arrive</h3><p>Drinks and introductions. Name tags say what you're working on.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">18:15</div><h3>Panel</h3><p>Three short perspectives: research, data and building. No product pitches.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">18:45</div><h3>Debate</h3><p>One big question, and the whole room argues it. Then an afterwork.</p></div>
+    <div class="card"><div class="mono">18:00</div><h3>Arrive</h3><p>Get a drink and meet people.</p></div>
+    <div class="card" style="--c:var(--violet)"><div class="mono">18:15</div><h3>Panel</h3><p>Three short talks from people working on world models. No sales pitches.</p></div>
+    <div class="card" style="--c:var(--pink)"><div class="mono">18:45</div><h3>Debate</h3><p>One question, and everyone gets to weigh in. Then we stay for drinks.</p></div>
   </div>
 </div></section>
 {CTA}'''
@@ -164,9 +163,9 @@ def event_pages():
     e = EVENT1
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), ("/events/", "Events"), (None, f"#{e['num']}"))}
-  <h1>#{e['num']} · World Models: <span class="grad">Path to AGI?</span></h1>
+  <h1>World Models: Path to AGI?</h1>
   <p class="lead">{e['summary']}</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_EVENT}">Request to join on Luma →</a><a class="btn btn--ghost" href="#read">Read before you come</a></div>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_EVENT}">Request to join on Luma</a><a class="btn btn--ghost" href="#read">What to read first</a></div>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -174,40 +173,40 @@ def event_pages():
     <img src="/assets/event-cover.jpg" alt="World Models: Path to AGI? event cover" width="1080" height="1080">
     <div class="event__body">
       <div class="mono c">{e['date']}</div>
-      <h3>The first gathering of World Models Stockholm</h3>
-      <p>◎ {e['venue']}</p>
+      <h3>Our first evening</h3>
+      <p>{e['venue']}</p>
       <ul class="rows">
-        <li><span class="mono">18:00</span>Doors open, grab a drink</li>
-        <li><span class="mono">18:15</span>Panel: three perspectives on world models</li>
-        <li><span class="mono">18:45</span>Open debate: the missing piece for AGI, or a detour?</li>
-        <li><span class="mono">19:15</span>Afterwork and mingling</li>
+        <li><span class="mono">18:00</span>Doors open</li>
+        <li><span class="mono">18:15</span>Panel</li>
+        <li><span class="mono">18:45</span>Debate: are world models the path to AGI?</li>
+        <li><span class="mono">19:15</span>Drinks</li>
       </ul>
-      <p style="color:var(--muted);font-size:14px">Free. Guests are approved because spots are limited.</p>
+      <p style="color:var(--muted);font-size:14px">Free. The room is small, so we approve requests on Luma.</p>
     </div>
   </article>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">The panel</div><h2>Three perspectives</h2></div><p class="lead" style="max-width:420px">Panelists will be announced in the final week before the event.</p></div>
+  <div class="head"><div><h2>Who's speaking</h2></div><p class="lead" style="max-width:420px">We'll name the panel here in the week before the event.</p></div>
   <div class="grid">
-    <div class="card"><div class="mono">01 · Research</div><h3>How machines represent the world</h3><p>An academic view on what's genuinely new, and what's an old AI idea coming back.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">02 · Data</div><h3>What world models learn from</h3><p>The real-world video and sensor data every world model is trained on.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">03 · Building</div><h3>Putting world models to work</h3><p>What it takes to build them, and where they're heading next.</p></div>
+    <div class="card"><div class="mono">01</div><h3>Research</h3><p>What's actually new about world models, and which parts are old ideas coming back.</p></div>
+    <div class="card" style="--c:var(--violet)"><div class="mono">02</div><h3>Data</h3><p>The video and sensor data these models learn from, and why getting it is hard.</p></div>
+    <div class="card" style="--c:var(--pink)"><div class="mono">03</div><h3>Building</h3><p>What it takes to use world models in a real product.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="read"><div class="wrap">
-  <div class="head"><div><div class="mono c">Pre-reading</div><h2>Read before you come</h2></div><p class="lead" style="max-width:420px">Optional, but you'll get more out of the debate. Start with our plain-English explainer.</p></div>
+  <div class="head"><div><h2>What to read first</h2></div><p class="lead" style="max-width:420px">You don't need to, but it helps. If you only read one, read the first.</p></div>
   <div class="grid">
-    <a class="card feature" href="/learn/what-is-a-world-model/"><span class="tag live">10 min</span><h3>What is a world model? Explained simply</h3><p>Our own primer: what they are, how they work, and why people think they lead to AGI.</p><span class="more">Read →</span></a>
-    <a class="card" href="https://openreview.net/forum?id=BZ5a1r-kVsf" style="--c:var(--violet)"><span class="tag">Position paper · 2022</span><h3>A Path Towards Autonomous Machine Intelligence</h3><p>Yann LeCun's case for world models and JEPA as the road to human-level AI.</p><span class="more">Open →</span></a>
-    <a class="card" href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/" style="--c:var(--pink)"><span class="tag">Google DeepMind · 2025</span><h3>Genie 3: a new frontier for world models</h3><p>A model that generates explorable 3D worlds in real time from a text prompt.</p><span class="more">Open →</span></a>
+    <a class="card feature" href="/learn/what-is-a-world-model/"><span class="tag live">10 min</span><h3>What is a world model?</h3><p>Our short introduction. Ten minutes, no maths.</p><span class="more">Read</span></a>
+    <a class="card" href="https://openreview.net/forum?id=BZ5a1r-kVsf" style="--c:var(--violet)"><span class="tag">Position paper, 2022</span><h3>A Path Towards Autonomous Machine Intelligence</h3><p>Yann LeCun's long paper arguing that AI needs world models. The first few sections are enough.</p><span class="more">Open</span></a>
+    <a class="card" href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/" style="--c:var(--pink)"><span class="tag">Google DeepMind, 2025</span><h3>Genie 3: a new frontier for world models</h3><p>Google DeepMind's announcement, with videos of worlds made from a single sentence.</p><span class="more">Open</span></a>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">After the event</div><h2>Recap</h2></div></div>
-  <div class="empty"><b>Coming after 18 December.</b>This is where the recap will live: the main arguments from the debate, the panel's key points, slides and links, and photos.</div>
+  <div class="head"><div><h2>Write-up</h2></div></div>
+  <div class="empty"><b>After 18 December.</b>We'll add the main arguments from the debate and anything the panel recommended reading.</div>
 </div></section>
 {CTA}'''
     page(e["path"], title=f"#{e['num']} World Models: Path to AGI? | Fri 18 Dec 2026, Stockholm", active="events", body=body,
@@ -232,36 +231,42 @@ PAPERS = [
 
 def learn_hub():
     rows = "\n".join(
-        f'<li><span class="mono">{y}</span><div>{f"<a href=\"{u}\" style=\"color:var(--text)\">{html.escape(t)}</a>" if u else html.escape(t)} <small>{html.escape(a)} · {html.escape(n)}</small></div></li>'
+        f'<li><span class="mono">{y}</span><div>{f"<a href=\"{u}\" style=\"color:var(--text)\">{html.escape(t)}</a>" if u else html.escape(t)} <small>{html.escape(a)}. {html.escape(n)}</small></div></li>'
         for y, t, a, u, n in PAPERS)
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), (None, "Learn"))}
-  <h1>Learn world models, <span class="grad">from zero</span></h1>
-  <p class="lead">Plain-English explainers, a free course that builds world models from scratch, and the papers that matter. Written by the community, for anyone curious. No PhD needed.</p>
+  <h1>Learn</h1>
+  <p class="lead">Short explainers, a free course that builds world models step by step, and the papers worth reading. You don't need a research background to start.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Start here</div><h2>Two ways in</h2></div></div>
+  <div class="head"><div><h2>If you're new</h2></div></div>
   <div class="grid two">
-    <a class="card feature" href="/learn/what-is-a-world-model/"><span class="tag live">Explainer · 10 min</span><h3>What is a world model? Explained simply</h3><p>What world models are, how they work, how they differ from ChatGPT-style language models, and why some of AI's biggest names think they lead to AGI.</p><span class="more">Read the explainer →</span></a>
-    <a class="card feature" href="/learn/world-models-from-scratch/" style="--c:var(--violet)"><span class="tag live">Course · 20 modules</span><h3>World models from scratch</h3><p>A learning path from your first neural network to JEPA and a mini Genie. One idea per module, each one built in code.</p><span class="more">See the course →</span></a>
+    <a class="card feature" href="/learn/what-is-a-world-model/"><span class="tag live">Explainer, 10 min</span><h3>What is a world model?</h3><p>What they are, how they work, how they differ from ChatGPT, and why some researchers think they're needed for AGI.</p><span class="more">Read</span></a>
+    <a class="card feature" href="/learn/world-models-from-scratch/" style="--c:var(--violet)"><span class="tag live">Course, 20 modules</span><h3>World models from scratch</h3><p>Twenty steps from a first neural network to JEPA and a small Genie, each one written in code.</p><span class="more">See the course</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><h2>Models in the news</h2></div></div>
+  <div class="grid two">
+    <a class="card feature" href="/learn/genie-3-explained/" style="--c:var(--pink)"><span class="tag live">New, 8 min</span><h3>Genie 3, explained</h3><p>How Google DeepMind turns a sentence into a world you can walk around in, where it falls short, and what Genie 4 changes.</p><span class="more">Read</span></a>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Coming next</div><h2>On the writing desk</h2></div><p class="lead" style="max-width:420px">New explainers land here regularly. Follow the calendar to hear when they're out.</p></div>
+  <div class="head"><div><h2>Being written</h2></div><p class="lead" style="max-width:420px">These are next. Follow the calendar to hear when they're up.</p></div>
   <div class="grid">
-    <div class="card"><span class="tag soon">Soon</span><h3>World models vs LLMs</h3><p>Next word vs next moment: what each can and can't do.</p></div>
-    <div class="card" style="--c:var(--violet)"><span class="tag soon">Soon</span><h3>Genie 3, explained</h3><p>How Google DeepMind generates playable worlds in real time.</p></div>
-    <div class="card" style="--c:var(--pink)"><span class="tag soon">Soon</span><h3>JEPA, explained</h3><p>Yann LeCun's bet: why predict meaning instead of pixels.</p></div>
-    <div class="card"><span class="tag soon">Soon</span><h3>Who's building world models</h3><p>The labs and startups, from DeepMind and NVIDIA to Stockholm.</p></div>
-    <div class="card" style="--c:var(--violet)"><span class="tag soon">Soon</span><h3>Paper of the month</h3><p>One paper, read together, discussed at the next event.</p></div>
-    <div class="card" style="--c:var(--pink)"><span class="tag soon">Soon</span><h3>Event recaps</h3><p>What we learned at each event, in the <a href="/events/" style="color:var(--cyan)">archive</a>.</p></div>
+    <div class="card"><span class="tag soon">Soon</span><h3>World models vs LLMs</h3><p>What each is good at, and where each breaks.</p></div>
+    <div class="card" style="--c:var(--pink)"><span class="tag soon">Soon</span><h3>JEPA, explained</h3><p>Why Yann LeCun wants models to predict meaning instead of pixels.</p></div>
+    <div class="card"><span class="tag soon">Soon</span><h3>Who's building world models</h3><p>Labs and startups working on them, including in Stockholm.</p></div>
+    <div class="card" style="--c:var(--violet)"><span class="tag soon">Soon</span><h3>Paper of the month</h3><p>One paper we all read before an event and talk about there.</p></div>
+    <div class="card" style="--c:var(--pink)"><span class="tag soon">Soon</span><h3>Event write-ups</h3><p>What was said at each event, in the <a href="/events/" style="color:var(--cyan)">archive</a>.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="papers"><div class="wrap">
-  <div class="head"><div><div class="mono c">Reading list</div><h2>The papers that shaped the field</h2></div></div>
+  <div class="head"><div><h2>Key papers</h2></div></div>
   <ul class="rows">
 {rows}
   </ul>
@@ -285,14 +290,14 @@ def article():
     path = "/learn/what-is-a-world-model/"
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), ("/learn/", "Learn"), (None, "Explainer"))}
-  <h1>What is a world model? <span class="grad">Explained simply</span></h1>
-  <p class="lead">The idea behind self-learning robots, AI-generated games and Yann LeCun's road to AGI, without the jargon.</p>
-  <div class="byline"><img src="/assets/mark-112.webp" alt="" width="36" height="36"><span>By Houda Abouelhouda · World Models Stockholm · Updated 5 Dec 2026 · 10 min read</span></div>
+  <h1>What is a world model?</h1>
+  <p class="lead">What they are, how they work, and why robotics labs, game studios and Yann LeCun all care about them.</p>
+  <div class="byline"><img src="/assets/mark-112.webp" alt="" width="36" height="36"><span>By Houda Abouelhouda, updated 5 December 2026, 10 min read</span></div>
 </div></header>
 
 <section class="band"><div class="wrap article">
 <div class="prose">
-  <div class="answer"><span class="mono c">The short answer</span>A <strong>world model</strong> is an AI system that learns an internal picture of how the world works, so it can <strong>predict what will happen next</strong> and <strong>plan by imagining</strong> the results of its actions before it takes them. Language models predict the next word. World models predict the next moment.</div>
+  <div class="answer">A <strong>world model</strong> is an AI system that learns an internal picture of how the world works, so it can <strong>predict what will happen next</strong> and <strong>plan by imagining</strong> the results of its actions before it takes them. Language models predict the next word. World models predict the next moment.</div>
 
   <h2 id="analogy">An everyday analogy</h2>
   <p>Before you cross a street, you don't step out and see what happens. You glance at the car, guess its speed, and imagine whether you'll make it. That guess comes from a model of the world you've built up since childhood: objects keep moving, heavy things fall, cars don't stop instantly.</p>
@@ -316,7 +321,7 @@ def article():
     <tr><td><strong>Good at</strong></td><td>Language, knowledge, code</td><td>Physics, cause and effect, planning actions</td></tr>
     <tr><td><strong>Used in</strong></td><td>Chatbots, assistants</td><td>Robots, self-driving, games, simulation</td></tr>
   </table>
-  <p>They aren't rivals so much as different halves of intelligence. Many researchers expect future systems to combine both.</p>
+  <p>They aren't really competing. Many researchers expect future systems to use both.</p>
 
   <h2 id="history">A short history in six milestones</h2>
   <ul>
@@ -324,7 +329,7 @@ def article():
     <li><strong>2019, MuZero (DeepMind).</strong> Masters Go, chess, shogi and Atari without being told the rules, by learning the model it plans with.</li>
     <li><strong>2019 to 2023, Dreamer.</strong> Agents that learn behaviour from imagined experience. DreamerV3 collected diamonds in Minecraft from scratch.</li>
     <li><strong>2022, JEPA (Yann LeCun).</strong> A proposal to predict in an abstract representation space instead of pixel by pixel, followed by I-JEPA for images and V-JEPA for video.</li>
-    <li><strong>2025, Genie 3 (Google DeepMind).</strong> Generates explorable 3D worlds in real time from a text prompt.</li>
+    <li><strong>2025, Genie 3 (Google DeepMind).</strong> Generates explorable 3D worlds in real time from a text prompt. <a href="/learn/genie-3-explained/">Genie 3, explained</a>.</li>
     <li><strong>2025, world foundation models.</strong> NVIDIA's Cosmos and others train large world models on huge amounts of video for robots and self-driving cars.</li>
   </ul>
   <p>Want to build these yourself? Our free course <a href="/learn/world-models-from-scratch/">World models from scratch</a> walks through them one module at a time.</p>
@@ -346,7 +351,7 @@ def article():
   {faq_html}
 </div>
 <aside class="toc" aria-label="On this page">
-  <div class="mono" style="margin-bottom:10px">On this page</div>
+  
   <a href="#analogy">An everyday analogy</a><a href="#how">How it works</a><a href="#vs-llm">World models vs LLMs</a><a href="#history">A short history</a><a href="#uses">Where they're used</a><a href="#agi">The path to AGI?</a><a href="#faq">FAQ</a>
 </aside>
 </div></section>
@@ -359,6 +364,95 @@ def article():
     ]
     page(path, title="What is a world model? Explained simply | World Models Stockholm", active="learn", body=body, og_type="article",
          description="A world model is an AI that learns how the world works so it can predict what happens next and plan by imagining. A plain-English guide: how they work, world models vs LLMs, key examples, and the AGI debate.",
+         schema=schema)
+
+
+GENIE_FAQ = [
+    ("What is Genie 3?", "Genie 3 is a world model from Google DeepMind, announced in August 2025. From a text prompt it generates a 3D world you can walk around in real time, at 720p and around 24 frames per second, and it predicts each new frame from what came before and what you do."),
+    ("Can I try Genie 3?", "Google opened Genie 3 to the public as Project Genie, an experimental Google Labs prototype, in January 2026. It started with Google AI Ultra subscribers aged 18+ in the US, each world lasts about 60 seconds, and access later widened to AI Ultra subscribers in more countries."),
+    ("Is Genie 3 a game engine?", "No. A game engine runs hand-written rules and stored 3D assets. Genie 3 has no rules or assets: a neural network imagines every frame, learned from video. That's why it can make almost any world from a sentence, and also why physics and control can be imperfect."),
+    ("How is Genie 3 different from a video model like Veo or Sora?", "A video model renders a fixed clip from start to finish. Genie 3 generates frame by frame in response to your actions, so the future depends on what you do. That action-conditioned prediction is what makes it a world model."),
+    ("What is Genie 4?", "Genie 4 is the successor, announced by Google DeepMind on 27 October 2026. It adds natively generated audio and dialogue and lets you steer a world in real time with text, with Gemini guiding the simulation. It started as a research preview for trusted testers."),
+    ("Why does Genie matter for AGI?", "Agents need somewhere to practise. If a world model can generate endless, varied, interactive worlds, robots and AI agents can train in them safely and cheaply. Google DeepMind presents the Genie models as a step toward that, and toward AGI."),
+]
+
+
+def genie():
+    faq_html = "\n".join(f"<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>" for q, a in GENIE_FAQ)
+    path = "/learn/genie-3-explained/"
+    body = f'''<header class="sky"><div class="wrap">
+  {crumbs(("/", "Home"), ("/learn/", "Learn"), (None, "Genie 3"))}
+  <h1>Genie 3, explained</h1>
+  <p class="lead">How Google DeepMind's world model turns one sentence into a world you can walk around in, what it can and can't do, and what Genie 4 adds.</p>
+  <div class="byline"><img src="/assets/mark-112.webp" alt="" width="36" height="36"><span>By Houda Abouelhouda, updated 5 December 2026, 8 min read</span></div>
+</div></header>
+
+<section class="band"><div class="wrap article">
+<div class="prose">
+  <div class="answer"><strong>Genie 3</strong> is a world model from Google DeepMind, announced in August 2025. You describe a world in a sentence and it <strong>generates it live, frame by frame, as you move through it</strong>, at 720p and around 24 frames per second. There's no game engine underneath: a neural network <strong>imagines every frame</strong> from what it has seen and what you just did.</div>
+
+  <h2 id="what">What Genie 3 does</h2>
+  <p>Type "a foggy harbour at dawn, seen from a small boat", and a few seconds later you're in it. Press a key to move forward and the next frame shows the harbour from a step further on. Turn around and the boats you passed are still there.</p>
+  <p>Nothing in that world was built by hand. There are no 3D models, no level design and no physics code. Genie 3 learned what worlds look like and how they change by watching enormous amounts of video, and it predicts the next moment every 40 milliseconds or so.</p>
+
+  <h2 id="how">How it works, in four steps</h2>
+  <ol>
+    <li><strong>A prompt sets the scene.</strong> Text (or, in Project Genie, a sketch image) describes the world and your character.</li>
+    <li><strong>You act.</strong> Each key press is an action: move, turn, jump.</li>
+    <li><strong>It predicts the next frame.</strong> Given everything it has generated so far plus your action, the model predicts what you'd see next. One frame at a time, in real time.</li>
+    <li><strong>It remembers.</strong> It keeps roughly the last minute of the world in view, so a wall you painted or a door you passed is still there when you look back.</li>
+  </ol>
+  <p>That third step is the heart of every world model: <em>state + action → next state</em>. It's the same idea as the moving point and the trail ahead of it on <a href="/">our home page</a>. If that's new to you, start with <a href="/learn/what-is-a-world-model/">What is a world model?</a></p>
+
+  <h2 id="timeline">From Genie 1 to Genie 4</h2>
+  <ul>
+    <li><strong>Early 2024, Genie 1.</strong> Learned to make playable 2D platformer games from unlabelled internet game videos. Its trick: it worked out what the "actions" were by itself, without anyone labelling the controls.</li>
+    <li><strong>Dec 2024, Genie 2.</strong> Moved to 3D worlds generated from a single image, usually staying consistent for 10 to 20 seconds.</li>
+    <li><strong>Aug 2025, Genie 3.</strong> Real time, from text, at 720p and around 24 fps, consistent for minutes instead of seconds. It also added "promptable world events": type "a storm rolls in" and the world changes while you're in it.</li>
+    <li><strong>Jan 2026, Project Genie.</strong> Google opened Genie 3 to the public as an experimental Google Labs prototype, first for Google AI Ultra subscribers aged 18+ in the US, with each world lasting about 60 seconds. In May 2026 it added worlds built from Google Street View and widened access to AI Ultra subscribers in more countries.</li>
+    <li><strong>Feb 2026, Waymo.</strong> Waymo built its own driving world model on top of Genie 3, to generate rare road situations for testing robotaxis.</li>
+    <li><strong>Oct 2026, Genie 4.</strong> Adds sound generated with the world, including characters who talk back, and lets you steer a world with text in real time, with Gemini guiding the simulation. It started as a research preview for trusted testers.</li>
+  </ul>
+
+  <h2 id="limits">What it can't do (yet)</h2>
+  <ul>
+    <li><strong>Short memory.</strong> About a minute of visual memory, so worlds can drift over longer sessions.</li>
+    <li><strong>Imperfect physics and control.</strong> Google itself says worlds may not always follow the prompt or real-world physics, and characters can be laggy or hard to control. Testers saw characters walk through walls.</li>
+    <li><strong>Short sessions.</strong> Project Genie caps each world at around 60 seconds.</li>
+    <li><strong>Hard things stay hard.</strong> Readable text in the world, several characters interacting, and exact real-world geography are still weak spots.</li>
+  </ul>
+
+  <h2 id="compare">Genie 3 vs video models vs game engines</h2>
+  <table>
+    <tr><th></th><th>Game engine</th><th>Video model (e.g. Veo, Sora)</th><th>Genie 3</th></tr>
+    <tr><td><strong>Made of</strong></td><td>Hand-written rules and 3D assets</td><td>A neural network</td><td>A neural network</td></tr>
+    <tr><td><strong>Interactive?</strong></td><td>Yes</td><td>No, it renders a fixed clip</td><td>Yes, every frame reacts to you</td></tr>
+    <tr><td><strong>Any world from a sentence?</strong></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td><strong>Exact physics</strong></td><td>Yes</td><td>No</td><td>No, it's learned and approximate</td></tr>
+  </table>
+  <p>Being interactive is the line that matters. A video model shows you <em>a</em> future. A world model shows you <em>the</em> future that follows from what you do.</p>
+
+  <h2 id="why">Why it matters</h2>
+  <p>Robots and AI agents learn by trying things, and the real world is slow, expensive and sometimes dangerous to practise in. A model that can generate endless, varied worlds on demand is a training ground. Google DeepMind has already dropped its SIMA game-playing agent into Genie 3 worlds to pursue goals, and Waymo is using it for driving. That's why Google DeepMind presents Genie as a step toward AGI, and why the next event at <a href="/events/">World Models Stockholm</a> asks whether world models are the path there.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  {faq_html}
+</div>
+<aside class="toc" aria-label="On this page">
+  
+  <a href="#what">What it does</a><a href="#how">How it works</a><a href="#timeline">Genie 1 to Genie 4</a><a href="#limits">Limits</a><a href="#compare">vs video models</a><a href="#why">Why it matters</a><a href="#faq">FAQ</a>
+</aside>
+</div></section>
+{CTA}'''
+    schema = [
+        {"@type": "Article", "headline": "Genie 3, explained simply", "description": "What Google DeepMind's Genie 3 world model is, how it generates playable worlds in real time, its limits, Project Genie access, and what Genie 4 adds.",
+         "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"}, "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": f"{SITE}{path}", "image": f"{SITE}/assets/og-sky.jpg", "inLanguage": "en",
+         "about": [{"@type": "Thing", "name": "Genie 3"}, {"@type": "Thing", "name": "World model"}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in GENIE_FAQ]},
+        breadcrumb_ld(("/", "Home"), ("/learn/", "Learn"), (path, "Genie 3 explained")),
+    ]
+    page(path, title="Genie 3 explained: Google DeepMind's world model, simply | World Models Stockholm", active="learn", body=body, og_type="article",
+         description="Genie 3 is Google DeepMind's world model that generates explorable 3D worlds from text in real time, at 720p and about 24 fps. How it works, its limits, how to try it (Project Genie) and what Genie 4 adds.",
          schema=schema)
 
 
@@ -384,21 +478,21 @@ def course():
     path = "/learn/world-models-from-scratch/"
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), ("/learn/", "Learn"), (None, "Course"))}
-  <h1>World models <span class="grad">from scratch</span></h1>
-  <p class="lead">A free learning path in 20 modules, from your first neural network to JEPA and a playable mini Genie. Each module is one idea, explained simply and built in code.</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{GITHUB}">Follow the code on GitHub →</a><a class="btn btn--ghost" href="/learn/what-is-a-world-model/">New to world models? Start here</a></div>
+  <h1>World models from scratch</h1>
+  <p class="lead">A free course in 20 modules. It starts with a simple image classifier and ends with JEPA and a small playable Genie. Each module covers one idea and builds it in code.</p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="/learn/what-is-a-world-model/">New to world models? Start here</a></div>
 </div></header>
 
 <section class="band"><div class="wrap">
   <div class="grid">
-    <div class="card"><div class="mono">Who it's for</div><h3>Curious builders</h3><p>Engineers, students and researchers who know a little Python and want to really understand world models.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">How it works</div><h3>Learn in public</h3><p>Houda is building every module from scratch and publishing the code and notes along the way. Modules unlock as they’re written.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">Together</div><h3>Study groups</h3><p>From 2027 we plan to run study sessions alongside the events, one stage at a time.</p></div>
+    <div class="card"><div class="mono">Who it's for</div><h3>Anyone who can read Python</h3><p>Engineers, students and researchers who want to understand world models by building them.</p></div>
+    <div class="card" style="--c:var(--violet)"><div class="mono">How it works</div><h3>One module at a time</h3><p>Houda is writing each module herself. New ones appear here as they're finished.</p></div>
+    <div class="card" style="--c:var(--pink)"><div class="mono">Together</div><h3>Study groups</h3><p>We'd like to run study sessions next to the events. Tell us at an event if you'd join one.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Syllabus</div><h2>Six stages, twenty modules</h2></div></div>
+  <div class="head"><div><h2>The 20 modules</h2></div></div>
   <div class="grid two">
     {"".join(blocks)}
   </div>
@@ -420,30 +514,30 @@ def course():
 def join():
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), (None, "Join"))}
-  <h1>Join the <span class="grad">community</span></h1>
-  <p class="lead">Membership is free. Follow our Luma calendar and you're in: you'll get every event invite first, before it's shared anywhere else.</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_CAL}">Become a member on Luma →</a><a class="btn btn--ghost" href="{LUMA_EVENT}">Join event #1</a></div>
+  <h1>Join</h1>
+  <p class="lead">There's no membership fee or form. Follow our calendar on Luma and you'll get the invite for every event.</p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{LUMA_CAL}">Follow on Luma</a></div>
 </div></header>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Get involved</div><h2>More ways to be part of it</h2></div><p class="lead" style="max-width:440px">To get in touch, use the Contact button on our Luma calendar, or talk to us at the next event.</p></div>
+  <div class="head"><div><h2>Want to help?</h2></div><p class="lead" style="max-width:440px">Use the Contact button on our Luma calendar, or find us at the next event.</p></div>
   <div class="grid">
-    <div class="card"><div class="mono">Speak</div><h3>Take the stage</h3><p>Working on world models in research, data or a product? We're looking for panelists and short talks for upcoming events.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">Host</div><h3>Lend us a room</h3><p>Have a space in Stockholm for 30 to 80 people? Host an evening and put your team in front of the community.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">Partner</div><h3>Back an event</h3><p>One partner per event, a short intro on stage and a seat at the debate. Ideal for labs, startups and investors in the space.</p></div>
-    <div class="card"><div class="mono">Write</div><h3>Explain an idea</h3><p>Write a plain-English explainer or a paper summary for our Learn section, with your name on it.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">Study</div><h3>Learn together</h3><p>Join study groups around our free course, World models from scratch, starting in 2027.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">Help</div><h3>Volunteer</h3><p>Help run the door, record a session, or write the recap. Great way to meet everyone.</p></div>
+    <div class="card"><h3>Speak</h3><p>If you work on world models, in research or in a product, we'd like to hear from you for a future panel.</p></div>
+    <div class="card" style="--c:var(--violet)"><h3>Host</h3><p>Have a room in Stockholm that fits 30 to 80 people? We're always looking for venues.</p></div>
+    <div class="card" style="--c:var(--pink)"><h3>Sponsor</h3><p>Help cover food and drinks for an evening. Get in touch and we'll talk it through.</p></div>
+    <div class="card"><h3>Write</h3><p>Write an explainer or a paper summary for the Learn section, under your own name.</p></div>
+    <div class="card" style="--c:var(--violet)"><h3>Study</h3><p>Work through the free course with others, if there's interest in a study group.</p></div>
+    <div class="card" style="--c:var(--pink)"><h3>Volunteer</h3><p>Help at the door, take photos, or write up the evening.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><div class="mono c">Our principles</div><h2>What kind of room this is</h2></div></div>
+  <div class="head"><div><h2>How we run things</h2></div></div>
   <ul class="rows">
-    <li><span class="mono">01</span><div><strong style="color:var(--text)">Curious over credentialed.</strong><small>No PhD needed. Good questions are as welcome as good answers.</small></div></li>
-    <li><span class="mono">02</span><div><strong style="color:var(--text)">Debate, not pitches.</strong><small>Speakers share ideas and evidence, not sales decks.</small></div></li>
-    <li><span class="mono">03</span><div><strong style="color:var(--text)">Learn in public.</strong><small>Every event leaves something behind: a recap, readings, code.</small></div></li>
-    <li><span class="mono">04</span><div><strong style="color:var(--text)">Kind and open.</strong><small>Everyone should feel welcome. Harassment of any kind isn't tolerated.</small></div></li>
+    <li><span class="mono">01</span><div><strong style="color:var(--text)">Questions are welcome.</strong><small>You don't need a background in AI to come or to speak up.</small></div></li>
+    <li><span class="mono">02</span><div><strong style="color:var(--text)">No pitches.</strong><small>Speakers talk about ideas and evidence, not their product.</small></div></li>
+    <li><span class="mono">03</span><div><strong style="color:var(--text)">We write things down.</strong><small>After each event we post what was said and what to read.</small></div></li>
+    <li><span class="mono">04</span><div><strong style="color:var(--text)">Be kind.</strong><small>Everyone should feel welcome. Harassment isn't tolerated.</small></div></li>
   </ul>
 </div></section>'''
     page("/join/", title="Join | World Models Stockholm", active="join", body=body,
@@ -454,9 +548,9 @@ def join():
 def not_found():
     body = f'''<header class="sky" style="min-height:70vh;display:flex;align-items:center"><div class="wrap">
   <div class="mono c">404</div>
-  <h1>This world <span class="grad">wasn't predicted</span></h1>
-  <p class="lead">The page you're looking for doesn't exist, or it moved.</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="/">Back to home →</a><a class="btn btn--ghost" href="/events/">See events</a></div>
+  <h1>Page not found</h1>
+  <p class="lead">This page doesn't exist, or it has moved.</p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="/">Back to home</a><a class="btn btn--ghost" href="/events/">Events</a></div>
 </div></header>'''
     page("/404", title="Page not found | World Models Stockholm", active=None, body=body, description="Page not found.")
 
@@ -468,6 +562,6 @@ def sitemap(paths):
 
 
 if __name__ == "__main__":
-    events_hub(); event_pages(); learn_hub(); article(); course(); join(); not_found()
-    sitemap(["/", "/events/", EVENT1["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/world-models-from-scratch/", "/join/"])
+    events_hub(); event_pages(); learn_hub(); article(); genie(); course(); join(); not_found()
+    sitemap(["/", "/events/", EVENT1["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/genie-3-explained/", "/learn/world-models-from-scratch/", "/join/"])
     print("built")

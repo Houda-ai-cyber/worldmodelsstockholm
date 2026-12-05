@@ -8,6 +8,7 @@
 
 ## Learn
 - [What is a world model? Explained simply](https://worldmodelsstockholm.se/learn/what-is-a-world-model/): definition, how world models work, world models vs LLMs, key milestones (World Models 2018, MuZero, Dreamer, JEPA, Genie 3, Cosmos), and the AGI debate
+- [Genie 3, explained simply](https://worldmodelsstockholm.se/learn/genie-3-explained/): what Google DeepMind's Genie 3 world model is, how it generates interactive 3D worlds from text in real time (720p, ~24 fps), Genie 1 to Genie 4 timeline, Project Genie access, limits, and how it differs from video models and game engines
 - [World models from scratch](https://worldmodelsstockholm.se/learn/world-models-from-scratch/): free 20-module course from CNNs to JEPA and a mini Genie
 - [Learn hub and reading list](https://worldmodelsstockholm.se/learn/): key papers on world models
 
