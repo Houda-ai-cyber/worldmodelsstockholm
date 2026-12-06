@@ -5,6 +5,7 @@
 ## Events
 - [Events and archive](https://worldmodelsstockholm.se/events/): upcoming events and recaps of past ones
 - [#1 World Models: Path to AGI?](https://worldmodelsstockholm.se/events/1-path-to-agi/): Fri 18 Dec 2026, 18:00-20:00, Underverket Coworking, Surbrunnsgatan 10, Stockholm. Free, register on Luma: https://luma.com/v3pe9rgn
+- [#2 NeurIPS 2026 Recap: What's Next for AI in 2027?](https://worldmodelsstockholm.se/events/2-neurips-recap/): Fri 22 Jan 2027, 18:00, Underverket Coworking, Surbrunnsgatan 10, Stockholm. Lightning talks on NeurIPS 2026 highlights and a world models paper deep dive. Free, register on Luma: https://luma.com/xex8fwye
 
 ## Learn
 - [What is a world model? Explained simply](https://worldmodelsstockholm.se/learn/what-is-a-world-model/): definition, how world models work, world models vs LLMs, key milestones (World Models 2018, MuZero, Dreamer, JEPA, Genie 3, Cosmos), and the AGI debate

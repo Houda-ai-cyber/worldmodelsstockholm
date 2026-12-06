@@ -58,6 +58,8 @@ html[data-tone="galaxy"] .nav,html[data-tone="world"] .nav{color:#eef1fb;backgro
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--line-2);background:rgba(5,6,13,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--soft);text-decoration:none;transition:border-color .2s}
 .pill:hover{border-color:var(--cyan)}
 .pill b{font:500 11px var(--hm);letter-spacing:.1em;text-transform:uppercase;color:#05060d;background:var(--cyan);border-radius:999px;padding:3px 8px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill--next b{background:#a07bff}
 .hero h1{font-family:var(--hd);font-weight:600;font-stretch:100%;color:var(--text);font-size:clamp(48px,9.4vw,124px);line-height:.95;letter-spacing:-.045em;margin:26px auto 24px;text-shadow:0 4px 40px rgba(5,6,13,.65)}
 .hero .lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:620px;margin:0 auto 34px;text-shadow:0 2px 18px rgba(5,6,13,.95)}
 .hero .btns{justify-content:center}
@@ -103,6 +105,10 @@ html[data-tone="galaxy"] .nav,html[data-tone="world"] .nav{color:#eef1fb;backgro
 .study__note{margin-top:10px;color:#9fa9d4}
 .study__msg{margin-top:8px;font-weight:600;color:#7fd8ff}
 .study__msg.err{color:#ff9ccf}
+.meet .fact{display:block;color:#9fa9d4}
+.meet h3{margin-top:6px;font-size:22px}
+.meet .meet__cta{display:inline-block;margin-top:16px}
+@media (min-width:1000px){.what>.wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,360px);justify-content:space-between;align-items:start}.meet{margin-top:0;padding:22px 24px 24px;border:1px solid rgba(238,241,251,.2);border-radius:var(--r);background:rgba(20,26,58,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);align-self:center}}
 
 /* 3. the chart: things to read */
 .chart{position:relative;z-index:1;background:var(--water)}
@@ -149,7 +155,7 @@ footer{position:relative;z-index:1;background:var(--night);margin-top:0}
 <main id="top">
 <header class="hero window" data-shot="galaxy">
   <div class="wrap">
-    <a class="pill" href="/events/1-path-to-agi/"><b>#1</b>Fri 18 Dec · Path to AGI? · Underverket</a>
+    <div class="pills"><a class="pill" href="/events/1-path-to-agi/"><b>#1</b>Fri 18 Dec · Path to AGI? · Underverket</a><a class="pill pill--next" href="/events/2-neurips-recap/"><b>#2</b>Fri 22 Jan · NeurIPS 2026 Recap</a></div>
     <h1>World Models<br><span class="grad">Stockholm</span></h1>
     <p class="lead">A meetup in Stockholm for people interested in world models: AI that learns how the world works so it can predict what happens next.</p>
     <div class="btns">
@@ -183,6 +189,11 @@ footer{position:relative;z-index:1;background:var(--night);margin-top:0}
         <p class="study__msg" role="status" aria-live="polite"></p>
       </form>
     </div>
+    <aside class="study meet" aria-label="Next event">
+      <span class="fact">#2 · Fri 22 Jan</span>
+      <h3><a href="/events/2-neurips-recap/" style="color:inherit;text-decoration:none">NeurIPS 2026 Recap: What's Next for AI in 2027?</a></h3>
+      <a class="nav__cta meet__cta" href="https://luma.com/xex8fwye" data-luma-action="checkout" data-luma-event-id="evt-dXY0tp6EW80rl4k" data-luma-utm-source="website">Register</a>
+    </aside>
   </div>
 </section>
 
