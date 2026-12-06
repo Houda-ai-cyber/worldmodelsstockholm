@@ -107,6 +107,22 @@ EVENT1 = {
     "end": "2026-12-18T20:00:00+01:00",
     "venue": "Underverket Coworking, Surbrunnsgatan 10, Stockholm",
     "summary": "A researcher, someone who works with the data, and a builder each give a short take on world models. Then the room debates one question: are world models how we get to AGI, or a detour?",
+    "luma": LUMA_EVENT,
+    "image": "/assets/event-cover.jpg",
+}
+
+EVENT2 = {
+    "num": 2,
+    "name": "NeurIPS 2026 Recap: What's Next for AI in 2027?",
+    "date": "Friday 22 January 2027, 18:00",
+    "start": "2027-01-22T18:00:00+01:00",
+    "end": "2027-01-22T20:30:00+01:00",
+    "venue": "Underverket Coworking, Surbrunnsgatan 10, Stockholm",
+    "summary": "NeurIPS was far from Stockholm this year, so we're bringing the conversation here. Stockholm researchers give short talks on NeurIPS 2026 highlights, then we unpack one world models paper together and discuss it in small groups.",
+    "path": "/events/2-neurips-recap/",
+    "luma": "https://luma.com/xex8fwye",
+    "luma_id": "evt-dXY0tp6EW80rl4k",
+    "image": "/assets/event-2-cover.jpg",
 }
 
 
@@ -114,13 +130,13 @@ def event_ld(e):
     return {"@type": "Event", "name": f"World Models Stockholm #{e['num']}: {e['name']}", "startDate": e["start"], "endDate": e["end"],
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
             "location": {"@type": "Place", "name": "Underverket Coworking", "address": {"@type": "PostalAddress", "streetAddress": "Surbrunnsgatan 10", "postalCode": "113 48", "addressLocality": "Stockholm", "addressCountry": "SE"}},
-            "image": [f"{SITE}/assets/event-cover.jpg"], "description": e["summary"], "organizer": {"@id": f"{SITE}/#org"},
-            "offers": {"@type": "Offer", "url": LUMA_EVENT, "price": "0", "priceCurrency": "SEK", "availability": "https://schema.org/InStock", "validFrom": "2026-11-25T00:00:00+01:00"},
-            "url": f"{SITE}{e['path']}"}
+            "image": [f"{SITE}{e['image']}"], "description": e["summary"], "organizer": {"@id": f"{SITE}/#org"},
+            "offers": {"@type": "Offer", "url": e["luma"], "price": "0", "priceCurrency": "SEK", "availability": "https://schema.org/InStock", "validFrom": "2026-11-25T00:00:00+01:00"},
+            "url": f"{SITE}{e['path']}" if "path" in e else e["luma"]}
 
 
 def events_hub():
-    e = EVENT1
+    e, e2 = EVENT1, EVENT2
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), (None, "Events"))}
   <h1>Events</h1>
@@ -128,7 +144,7 @@ def events_hub():
 </div></header>
 
 <section class="band"><div class="wrap">
-  <div class="head"><div><h2>Next event</h2></div></div>
+  <div class="head"><div><h2>Upcoming events</h2></div></div>
   <a class="event" href="{e['path']}">
     <img src="/assets/event-cover.jpg" alt="World Models: Path to AGI? event cover" width="1080" height="1080" loading="lazy">
     <div class="event__body">
@@ -140,6 +156,18 @@ def events_hub():
       <div class="btns"><span class="btn btn--primary">Event page</span></div>
     </div>
   </a>
+  <div class="event">
+    <a href="{e2['path']}"><img src="{e2['image']}" alt="NeurIPS 2026 Recap in Stockholm event cover" width="1080" height="1080" loading="lazy"></a>
+    <div class="event__body">
+      <div><span class="tag live">#{e2['num']}, open for requests</span></div>
+      <div class="mono c">{e2['date']}</div>
+      <h3><a href="{e2['path']}" style="color:inherit;text-decoration:none">{e2['name']}</a></h3>
+      <p>{e2['summary']}</p>
+      <p style="color:var(--muted)">{e2['venue']}</p>
+      <div class="btns"><a class="btn btn--primary" href="{e2['luma']}" data-luma-action="checkout" data-luma-event-id="{e2['luma_id']}" data-luma-utm-source="website">Request to join on Luma</a><a class="btn btn--ghost" href="{e2['path']}">Event page</a></div>
+    </div>
+  </div>
+  <script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -158,7 +186,7 @@ def events_hub():
 {CTA}'''
     page("/events/", title="Events | World Models Stockholm", active="events", body=body,
          description="World Models Stockholm events: monthly, numbered evenings in Stockholm with expert panels and open debates on world models in AI. Upcoming events and the full archive.",
-         schema=[event_ld(e), breadcrumb_ld(("/", "Home"), ("/events/", "Events"))])
+         schema=[event_ld(e), event_ld(e2), breadcrumb_ld(("/", "Home"), ("/events/", "Events"))])
 
 
 def event_pages():
@@ -214,6 +242,58 @@ def event_pages():
     page(e["path"], title=f"#{e['num']} World Models: Path to AGI? | Fri 18 Dec 2026, Stockholm", active="events", body=body,
          description=f"World Models Stockholm #{e['num']}: a panel and open debate on whether world models are the path to AGI. Fri 18 Dec 2026, 18:00, Underverket Coworking, Stockholm. Free, register on Luma.",
          og_image="/assets/event-cover.jpg",
+         schema=[event_ld(e), breadcrumb_ld(("/", "Home"), ("/events/", "Events"), (e["path"], f"#{e['num']} {e['name']}"))])
+
+
+def event2_page():
+    e = EVENT2
+    body = f'''<header class="sky"><div class="wrap">
+  {crumbs(("/", "Home"), ("/events/", "Events"), (None, f"#{e['num']}"))}
+  <h1>NeurIPS 2026 Recap: What's Next for AI in 2027?</h1>
+  <p class="lead">{e['summary']}</p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{e['luma']}" data-luma-action="checkout" data-luma-event-id="{e['luma_id']}" data-luma-utm-source="website">Request to join on Luma</a><script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script><a class="btn btn--ghost" href="#read">What to read first</a></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <article class="event">
+    <img src="{e['image']}" alt="NeurIPS 2026 Recap in Stockholm event cover" width="1080" height="1080">
+    <div class="event__body">
+      <div class="mono c">{e['date']}</div>
+      <h3>Our second evening</h3>
+      <p>{e['venue']}</p>
+      <ul class="rows">
+        <li><span class="mono">18:00</span>Doors open, drinks and snacks</li>
+        <li><span class="mono">18:15</span>Lightning talks: highlights from NeurIPS 2026, explained by Stockholm researchers</li>
+        <li><span class="mono">18:45</span>Paper deep dive: one world models paper we unpack together, then discuss in small groups</li>
+        <li><span class="mono">19:45</span>Mingle</li>
+      </ul>
+      <p style="color:var(--muted);font-size:14px">Free. The room is small, so we approve requests on Luma. An independent community event, not affiliated with NeurIPS.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><div><h2>Give a lightning talk</h2></div><p class="lead" style="max-width:460px">Ten minutes on a NeurIPS 2026 paper you think everyone should know about, and how it connects to your own work. Say so when you register, or email <a href="mailto:hello@worldmodelsstockholm.se">hello@worldmodelsstockholm.se</a>. We'll name the speakers here.</p></div>
+</div></section>
+
+<section class="band" id="read"><div class="wrap">
+  <div class="head"><div><h2>What to read first</h2></div><p class="lead" style="max-width:460px">You don't need to, but it helps. One question ran through NeurIPS 2026's world models workshops: can a world model keep learning after it's deployed?</p></div>
+  <div class="grid">
+    <a class="card feature" href="https://continual-world-models-workshop.github.io/"><span class="tag live">NeurIPS 2026 workshop</span><h3>Continual World Models</h3><p>Sydney, 12 December. Today's world models are trained once and then frozen. This workshop asks how they can notice when their predictions go wrong and update themselves from new experience. Speakers include Danijar Hafner (Dreamer) and Sherry Yang; 39 accepted papers.</p><span class="more">Open</span></a>
+    <a class="card" href="https://arxiv.org/abs/2606.32026" style="--c:var(--violet)"><span class="tag">Paper, 2026</span><h3>AdaJEPA: An Adaptive Latent World Model</h3><p>A JEPA world model that adapts as the world changes, co-authored by Yann LeCun. Accepted at the workshop.</p><span class="more">Open</span></a>
+    <a class="card" href="https://neurips.cc/virtual/2026/159512" style="--c:var(--pink)"><span class="tag">Paper, 2026</span><h3>Continual World Modeling via Sleep</h3><p>Borrows an idea from the brain: the model consolidates what it learned during a "sleep" phase, so new experience doesn't wipe out the old.</p><span class="more">Open</span></a>
+  </div>
+  <p style="margin-top:20px"><a href="/learn/what-is-a-world-model/">New to world models? Start with our 10-minute introduction.</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><div><h2>Write-up</h2></div></div>
+  <div class="empty"><b>After 22 January.</b>We'll add the papers from the talks and the main points from the table discussions.</div>
+</div></section>
+{CTA}'''
+    page(e["path"], title=f"#{e['num']} NeurIPS 2026 Recap: What's Next for AI in 2027? | Fri 22 Jan 2027, Stockholm", active="events", body=body,
+         description=f"World Models Stockholm #{e['num']}: lightning talks on NeurIPS 2026 highlights and a world models paper deep dive. Fri 22 Jan 2027, 18:00, Underverket Coworking, Stockholm. Free, register on Luma.",
+         og_image=e["image"],
          schema=[event_ld(e), breadcrumb_ld(("/", "Home"), ("/events/", "Events"), (e["path"], f"#{e['num']} {e['name']}"))])
 
 
@@ -565,6 +645,6 @@ def sitemap(paths):
 
 
 if __name__ == "__main__":
-    events_hub(); event_pages(); learn_hub(); article(); genie(); course(); join(); not_found()
-    sitemap(["/", "/events/", EVENT1["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/genie-3-explained/", "/learn/world-models-from-scratch/", "/join/"])
+    events_hub(); event_pages(); event2_page(); learn_hub(); article(); genie(); course(); join(); not_found()
+    sitemap(["/", "/events/", EVENT1["path"], EVENT2["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/genie-3-explained/", "/learn/world-models-from-scratch/", "/join/"])
     print("built")
