@@ -125,18 +125,38 @@ EVENT2 = {
     "image": "/assets/event-2-cover.jpg",
 }
 
+EVENT_BRAIN = {
+    "label": "Special",
+    "name": "Is the Brain a World Model?",
+    "subtitle": "The Computer and the Brain, revisited",
+    "date": "Friday 15 January 2027, 18:00",
+    "start": "2027-01-15T18:00:00+01:00",
+    "end": "2027-01-15T20:30:00+01:00",
+    "venue": "Stockholm, venue to be announced",
+    "summary": "In 1958, John von Neumann's last book asked how a computer differs from a brain. Almost 70 years later, neuroscientists and AI researchers sit at the same table for one night to find out how close the two really are.",
+    "path": "/events/brain-world-model/",
+    "luma": "https://luma.com/dnn3i8wx",
+    "luma_id": "evt-XJngVozx2IvvjYD",
+    "image": "/assets/event-brain-cover.jpg",
+    "valid_from": "2026-12-14T00:00:00+01:00",
+}
+
 
 def event_ld(e):
-    return {"@type": "Event", "name": f"World Models Stockholm #{e['num']}: {e['name']}", "startDate": e["start"], "endDate": e["end"],
+    where = ({"@type": "Place", "name": "Stockholm", "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"}}
+             if "num" not in e else
+             {"@type": "Place", "name": "Underverket Coworking", "address": {"@type": "PostalAddress", "streetAddress": "Surbrunnsgatan 10", "postalCode": "113 48", "addressLocality": "Stockholm", "addressCountry": "SE"}})
+    title = f"World Models Stockholm #{e['num']}: {e['name']}" if "num" in e else f"World Models Stockholm: {e['name']} {e['subtitle']}"
+    return {"@type": "Event", "name": title, "startDate": e["start"], "endDate": e["end"],
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
-            "location": {"@type": "Place", "name": "Underverket Coworking", "address": {"@type": "PostalAddress", "streetAddress": "Surbrunnsgatan 10", "postalCode": "113 48", "addressLocality": "Stockholm", "addressCountry": "SE"}},
+            "location": where,
             "image": [f"{SITE}{e['image']}"], "description": e["summary"], "organizer": {"@id": f"{SITE}/#org"},
-            "offers": {"@type": "Offer", "url": e["luma"], "price": "0", "priceCurrency": "SEK", "availability": "https://schema.org/InStock", "validFrom": "2026-11-25T00:00:00+01:00"},
+            "offers": {"@type": "Offer", "url": e["luma"], "price": "0", "priceCurrency": "SEK", "availability": "https://schema.org/InStock", "validFrom": e.get("valid_from", "2026-11-25T00:00:00+01:00")},
             "url": f"{SITE}{e['path']}" if "path" in e else e["luma"]}
 
 
 def events_hub():
-    e, e2 = EVENT1, EVENT2
+    e, e2, eb = EVENT1, EVENT2, EVENT_BRAIN
     body = f'''<header class="sky"><div class="wrap">
   {crumbs(("/", "Home"), (None, "Events"))}
   <h1>Events</h1>
@@ -156,6 +176,17 @@ def events_hub():
       <div class="btns"><span class="btn btn--primary">Event page</span></div>
     </div>
   </a>
+  <div class="event">
+    <a href="{eb['path']}"><img src="{eb['image']}" alt="Is the Brain a World Model? event cover: a pink brain wired like a circuit board" width="1080" height="1080" loading="lazy"></a>
+    <div class="event__body">
+      <div><span class="tag live">{eb['label']}, open for requests</span></div>
+      <div class="mono c">{eb['date']}</div>
+      <h3><a href="{eb['path']}" style="color:inherit;text-decoration:none">{eb['name']}</a></h3>
+      <p>{eb['summary']}</p>
+      <p style="color:var(--muted)">{eb['venue']}</p>
+      <div class="btns"><a class="btn btn--primary" href="{eb['luma']}" data-luma-action="checkout" data-luma-event-id="{eb['luma_id']}" data-luma-utm-source="website">Request to join on Luma</a><a class="btn btn--ghost" href="{eb['path']}">Event page</a></div>
+    </div>
+  </div>
   <div class="event">
     <a href="{e2['path']}"><img src="{e2['image']}" alt="NeurIPS 2026 Recap in Stockholm event cover" width="1080" height="1080" loading="lazy"></a>
     <div class="event__body">
@@ -186,7 +217,7 @@ def events_hub():
 {CTA}'''
     page("/events/", title="Events | World Models Stockholm", active="events", body=body,
          description="World Models Stockholm events: monthly, numbered evenings in Stockholm with expert panels and open debates on world models in AI. Upcoming events and the full archive.",
-         schema=[event_ld(e), event_ld(e2), breadcrumb_ld(("/", "Home"), ("/events/", "Events"))])
+         schema=[event_ld(e), event_ld(eb), event_ld(e2), breadcrumb_ld(("/", "Home"), ("/events/", "Events"))])
 
 
 def event_pages():
@@ -295,6 +326,55 @@ def event2_page():
          description=f"World Models Stockholm #{e['num']}: lightning talks on NeurIPS 2026 highlights and a world models paper deep dive. Fri 22 Jan 2027, 18:00, Underverket Coworking, Stockholm. Free, register on Luma.",
          og_image=e["image"],
          schema=[event_ld(e), breadcrumb_ld(("/", "Home"), ("/events/", "Events"), (e["path"], f"#{e['num']} {e['name']}"))])
+
+
+def event_brain_page():
+    e = EVENT_BRAIN
+    body = f'''<header class="sky"><div class="wrap">
+  {crumbs(("/", "Home"), ("/events/", "Events"), (None, e['label']))}
+  <h1>{e['name']}</h1>
+  <p class="lead" style="margin-top:6px"><em>{e['subtitle']}</em></p>
+  <p class="lead">{e['summary']}</p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="{e['luma']}" data-luma-action="checkout" data-luma-event-id="{e['luma_id']}" data-luma-utm-source="website">Request to join on Luma</a><script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script><a class="btn btn--ghost" href="#read">What to read first</a></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <article class="event">
+    <img src="{e['image']}" alt="Is the Brain a World Model? event cover: a pink brain wired like a circuit board" width="1080" height="1080">
+    <div class="event__body">
+      <div class="mono c">{e['date']}</div>
+      <h3>What we'll explore</h3>
+      <p>{e['venue']}</p>
+      <ul class="rows">
+        <li><span class="mono">01</span>What von Neumann got right in 1958, and what he got wrong</li>
+        <li><span class="mono">02</span>Voices from Amsterdam and Paris: scientists on whether the brain is a world model</li>
+        <li><span class="mono">03</span>What the brain actually does: prediction, perception and memory</li>
+        <li><span class="mono">04</span>What AI world models do: learning how the world works to imagine and plan</li>
+        <li><span class="mono">05</span>Friston's free energy principle: the brain as a prediction machine</li>
+        <li><span class="mono">06</span>The debate: should AI copy the brain, and what should it borrow next?</li>
+      </ul>
+      <p style="color:var(--muted);font-size:14px">Free. Only 20 places, so we approve requests on Luma.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><div><h2>Who it's for</h2></div><p class="lead" style="max-width:460px">Neuroscientists, AI researchers, cognitive scientists, builders and anyone curious about minds and machines. No PhD needed. Speakers will be announced here.</p></div>
+</div></section>
+
+<section class="band" id="read"><div class="wrap">
+  <div class="head"><div><h2>What to read first</h2></div><p class="lead" style="max-width:460px">You don't need to, but it helps.</p></div>
+  <div class="grid">
+    <a class="card feature" href="https://yalebooks.yale.edu/book/9780300181111"><span class="tag live">Book, 1958</span><h3>The Computer and the Brain</h3><p>John von Neumann's last book, written for lectures he never gave. Short, and still a good read.</p><span class="more">Open</span></a>
+    <a class="card" href="https://www.ias.edu/von-neumann" style="--c:var(--violet)"><span class="tag">Biography</span><h3>John von Neumann: life, work and legacy</h3><p>The Institute for Advanced Study on the man who designed the architecture of the modern computer.</p><span class="more">Open</span></a>
+    <a class="card" href="/learn/what-is-a-world-model/" style="--c:var(--pink)"><span class="tag">10 min</span><h3>What is a world model?</h3><p>Our short introduction to the AI side of the question. No maths.</p><span class="more">Read</span></a>
+  </div>
+</div></section>
+{CTA}'''
+    page(e["path"], title=f"{e['name']} {e['subtitle']} | Fri 15 Jan 2027, Stockholm", active="events", body=body,
+         description="World Models Stockholm: neuroscientists and AI researchers ask whether the brain is a world model, almost 70 years after von Neumann's The Computer and the Brain. Fri 15 Jan 2027, 18:00, Stockholm. Free, 20 places, register on Luma.",
+         og_image=e["image"],
+         schema=[event_ld(e), breadcrumb_ld(("/", "Home"), ("/events/", "Events"), (e["path"], e['name']))])
 
 
 # ---------------------------------------------------------------- learn
@@ -636,6 +716,6 @@ def sitemap(paths):
 
 
 if __name__ == "__main__":
-    events_hub(); event_pages(); event2_page(); learn_hub(); article(); genie(); course(); join(); not_found()
-    sitemap(["/", "/events/", EVENT1["path"], EVENT2["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/genie-3-explained/", "/learn/world-models-from-scratch/", "/join/"])
+    events_hub(); event_pages(); event_brain_page(); event2_page(); learn_hub(); article(); genie(); course(); join(); not_found()
+    sitemap(["/", "/events/", EVENT1["path"], EVENT_BRAIN["path"], EVENT2["path"], "/learn/", "/learn/what-is-a-world-model/", "/learn/genie-3-explained/", "/learn/world-models-from-scratch/", "/join/"])
     print("built")
