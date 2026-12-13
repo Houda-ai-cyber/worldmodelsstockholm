@@ -562,16 +562,7 @@ def course():
   {crumbs(("/", "Home"), ("/learn/", "Learn"), (None, "Course"))}
   <h1>World models from scratch</h1>
   <p class="lead">A free course in 20 modules. It starts with a simple image classifier and ends with JEPA and a small playable Genie. Each module covers one idea and builds it in code.</p>
-  <div class="btns" style="margin-top:28px"><a class="btn btn--primary" href="/learn/what-is-a-world-model/">New to world models? Start here</a></div>
 </div></header>
-
-<section class="band"><div class="wrap">
-  <div class="grid">
-    <div class="card"><div class="mono">Who it's for</div><h3>Anyone who can read Python</h3><p>Engineers, students and researchers who want to understand world models by building them.</p></div>
-    <div class="card" style="--c:var(--violet)"><div class="mono">How it works</div><h3>One module at a time</h3><p>Houda is writing each module herself. New ones appear here as they're finished.</p></div>
-    <div class="card" style="--c:var(--pink)"><div class="mono">Together</div><h3>Study groups</h3><p>We'd like to run study sessions next to the events. Tell us at an event if you'd join one.</p></div>
-  </div>
-</div></section>
 
 <section class="band"><div class="wrap">
   <div class="head"><div><h2>The 20 modules</h2></div></div>
