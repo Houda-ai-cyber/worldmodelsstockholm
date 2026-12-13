@@ -138,6 +138,37 @@ html[data-tone="galaxy"] .nav,html[data-tone="world"] .nav{color:#eef1fb;backgro
 .scroll-cue span{display:block;width:1px;height:42px;background:linear-gradient(var(--cyan),transparent);animation:cue 2.4s cubic-bezier(.2,.7,.1,1) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (prefers-reduced-motion:reduce){.scroll-cue span{animation:none}}
+/* Stockholm skyline drawn on the galaxy horizon (first frame) */
+.skyline svg{opacity:.92}
+
+.hero .wrap{position:relative;z-index:1}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:clamp(190px,33vh,330px);pointer-events:none;z-index:0;
+  background:linear-gradient(to bottom,transparent,rgba(14,18,48,.35) 55%,rgba(14,18,48,.7))}
+.skyline svg{position:absolute;left:50%;bottom:0;width:max(100%,1100px);height:100%;transform:translateX(-50%);overflow:visible}
+.sk-lines path{vector-effect:non-scaling-stroke;fill:none;stroke:url(#sk-g);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  filter:drop-shadow(0 0 6px rgba(160,123,255,.55));animation:sk-draw 2.6s cubic-bezier(.4,0,.2,1) .4s forwards}
+.sk-lines .sk-crowns{stroke:#ffd98a;filter:drop-shadow(0 0 6px rgba(255,217,138,.8))}
+.sk-water{stroke:rgba(214,222,255,.22);stroke-width:1;stroke-dasharray:6 10;fill:none}
+.sk-reflect{opacity:.5}
+@keyframes sk-draw{to{stroke-dashoffset:0}}
+.sk-lines .sk-hall path{stroke:#b8f3ff;filter:drop-shadow(0 0 4px rgba(94,231,255,.75))}
+.sk-lines .sk-win{stroke:none;fill:#ffcf6e;opacity:0;filter:drop-shadow(0 0 5px rgba(255,190,90,.75));animation:sk-glow 1.4s 2.4s forwards}
+.sk-lines .sk-crown-fill{stroke:none;fill:#ffd98a;opacity:0;filter:drop-shadow(0 0 7px rgba(255,210,120,.95));animation:sk-glow 1s 2.8s forwards}
+@keyframes sk-glow{to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.sk-win,.sk-crown-fill{animation:none;opacity:.9}}
+
+.sk-fine{stroke-width:.8!important;opacity:.55}@keyframes sk-fade-in{to{opacity:1}}@media (prefers-reduced-motion:reduce){}.hero .scroll-cue{display:none}
+@media (max-width:640px){.skyline{height:150px}.skyline svg{width:900px}}
+/* City Hall centred in frame 1: pills, City Hall on the water, then the title below (after the AW cover) */
+.hero{padding-bottom:60px}
+.hero .skyline{position:relative;left:auto;right:auto;bottom:auto;height:clamp(200px,38vh,380px);margin:4px auto 0;background:none;overflow:hidden}
+.hero .skyline svg{width:100vw}
+.hero h1{font-size:clamp(42px,6.4vw,88px);margin:0 auto 14px}
+.hero .lead{margin-bottom:26px}
+@media (max-width:640px){.hero .skyline{height:170px}.hero .skyline svg{width:900px}}
+
+@media (prefers-reduced-motion:reduce){.sk-lines path{animation:none;stroke-dashoffset:0}}
+
 
 /* 2. dusk: the island, a short answer, and the study group, written straight on the sky */
 .what{position:relative;min-height:120vh;display:flex;align-items:center;padding:120px 0}
@@ -223,13 +254,33 @@ footer{position:relative;z-index:1;background:var(--night);margin-top:0}
 <header class="hero window" data-shot="galaxy">
   <div class="wrap">
     <div class="pills"><a class="pill" href="/events/1-path-to-agi/"><b>#1</b>Fri 18 Dec · Path to AGI? · Underverket</a><a class="pill pill--next" href="/events/2-neurips-recap/"><b>#2</b>Fri 22 Jan · NeurIPS 2026 Recap</a></div>
+    <div class="skyline" aria-hidden="true"><svg viewBox="0 -110 1600 350" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="sk-g" x1="0" x2="1600" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".55" stop-color="#a07bff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient>
+<linearGradient id="sk-fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="sk-m"><rect x="0" y="200" width="1600" height="40" fill="url(#sk-fade)"/></mask></defs>
+<g id="sk-city" class="sk-lines" transform="translate(800 200) scale(.86) translate(-800 -200)">
+<!-- Stockholm City Hall, front-on (after the AW cover): low wings, central tower, open lantern, three gold crowns -->
+<g class="sk-hall">
+<path pathLength="1" d="M440 200V186H480V178H540V186H600M1000 186H1060V178H1120V186H1160V200M430 200H1170"/>
+<path pathLength="1" d="M600 200V138L612 130H760V200M600 138H760M614 146V156M632 146V156M650 146V156M668 146V156M686 146V156M704 146V156M722 146V156M740 146V156M758 146V156M622 130V110H636V130M622 110Q629 98 636 110M629 102V90"/>
+<path pathLength="1" d="M772 200V-10H828V200M766 -10V-16H834V-10M780 -16V-50H820V-16M786 -16V-50M794 -16V-50M802 -16V-50M810 -16V-50M816 -16V-50M776 -50V-56H824V-50M782 -56Q800 -84 818 -56M800 -76V-90M790 30V42M800 30V42M810 30V42M790 80V92M800 80V92M810 80V92M790 130V142M800 130V142M810 130V142"/>
+<path pathLength="1" d="M840 200V118L848 110H992V200M840 118H992M984 110V86H998V110M984 86L991 64 998 86"/>
+</g>
+<path class="sk-win" d="M610 196V176.0A6.0 6.0 0 0 1 622 176.0V196ZM628 196V176.0A6.0 6.0 0 0 1 640 176.0V196ZM646 196V176.0A6.0 6.0 0 0 1 658 176.0V196ZM664 196V176.0A6.0 6.0 0 0 1 676 176.0V196ZM682 196V176.0A6.0 6.0 0 0 1 694 176.0V196ZM700 196V176.0A6.0 6.0 0 0 1 712 176.0V196ZM718 196V176.0A6.0 6.0 0 0 1 730 176.0V196ZM736 196V176.0A6.0 6.0 0 0 1 748 176.0V196ZM852.0 150V132.0A6.0 6.0 0 0 1 864.0 132.0V150ZM870.6 150V132.0A6.0 6.0 0 0 1 882.6 132.0V150ZM889.2 150V132.0A6.0 6.0 0 0 1 901.2 132.0V150ZM907.8 150V132.0A6.0 6.0 0 0 1 919.8 132.0V150ZM926.4 150V132.0A6.0 6.0 0 0 1 938.4 132.0V150ZM945.0 150V132.0A6.0 6.0 0 0 1 957.0 132.0V150ZM963.6 150V132.0A6.0 6.0 0 0 1 975.6 132.0V150ZM982.2 150V132.0A6.0 6.0 0 0 1 994.2 132.0V150ZM852.0 192V172.0A6.0 6.0 0 0 1 864.0 172.0V192ZM870.6 192V172.0A6.0 6.0 0 0 1 882.6 172.0V192ZM889.2 192V172.0A6.0 6.0 0 0 1 901.2 172.0V192ZM907.8 192V172.0A6.0 6.0 0 0 1 919.8 172.0V192ZM926.4 192V172.0A6.0 6.0 0 0 1 938.4 172.0V192ZM945.0 192V172.0A6.0 6.0 0 0 1 957.0 172.0V192ZM963.6 192V172.0A6.0 6.0 0 0 1 975.6 172.0V192ZM982.2 192V172.0A6.0 6.0 0 0 1 994.2 172.0V192Z"/>
+<path class="sk-crown-fill" d="M790 -94h8l1-6-2.5 2.5-1.5-4-1.5 4-2.5-2.5zM796 -104h8l1-6-2.5 2.5-1.5-4-1.5 4-2.5-2.5zM802 -94h8l1-6-2.5 2.5-1.5-4-1.5 4-2.5-2.5z"/>
+</g>>>
+<path class="sk-water" d="M0 200.5H1600"/>
+<use href="#sk-city" class="sk-reflect" transform="translate(0 401) scale(1 -1)" mask="url(#sk-m)"/>
+
+</svg></div>
     <h1>World Models<br><span class="grad">Stockholm</span></h1>
-    <p class="lead">A meetup in Stockholm for people interested in world models: AI that learns how the world works so it can predict what happens next.</p>
+    <p class="lead">The home for world models, AI that learns how the world works. Founded in Stockholm, touring Europe now and the world in 2027.</p>
     <div class="btns">
       <a class="btn btn--primary" href="https://luma.com/v3pe9rgn" data-luma-action="checkout" data-luma-event-id="evt-QTC2oBguFRRAlrZ" data-luma-utm-source="website">Request a spot <span class="arrow">→</span></a>
       <a class="btn btn--ghost" href="#what">What's a world model?</a>
     </div>
   </div>
+
   <div class="scroll-cue mono" aria-hidden="true">Scroll<span></span></div>
 </header>
 
@@ -396,6 +447,6 @@ footer{position:relative;z-index:1;background:var(--night);margin-top:0}
   });
 })();
 </script>
-<script src="assets/wms.js" defer></script>
+<script src="assets/wms.js?v=16" defer></script>
 </body>
 </html>
